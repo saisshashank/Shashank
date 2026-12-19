@@ -298,3 +298,6 @@ html.scroll-view body { overflow: auto; }
   .proof li { transition: none; }
 }
 .word.on { animation-play-state: paused; }
+
+/* desktop view: the folder icons are the navigation, so the bar drops the section names */
+html:not(.scroll-view) .menu { display: none; }

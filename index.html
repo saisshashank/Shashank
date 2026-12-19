@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sai Shashank</title>
+<meta name="claude:search" content="Personal website of Sai Shashank, built as a tidy retro computer desktop on a blue blueprint grid. Visitors open pixel-art folders into draggable windows for projects, experience, skills, about and contact. Similar to a retro operating system or desktop-style portfolio.">
+<meta name="description" content="Sai Shashank helps businesses turn AI into a real advantage. Sales, operations and consulting in AI and business, based in Dublin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Silkscreen&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<svg class="blueprint" id="blueprint" aria-hidden="true"></svg>
+
+<header class="menubar">
+  <button class="logo" data-open="welcome">shashank.os</button>
+  <nav class="menu" aria-label="Main">
+    <button data-open="projects">Projects</button>
+    <button data-open="experience">Experience</button>
+    <button data-open="skills">Skills</button>
+    <button data-open="about">About</button>
+    <button data-open="contact">Contact</button>
+  </nav>
+  <span class="clock"><span class="city">Dublin</span> <time id="clock"></time></span>
+</header>
+
+<main class="desktop" id="desktop">
+
+  <ul class="icons" aria-label="Desktop">
+    <li><button class="icon" data-open="projects"><img src="assets/folder.svg" alt=""><span>Projects</span></button></li>
+    <li><button class="icon" data-open="experience"><img src="assets/folder.svg" alt=""><span>Experience</span></button></li>
+    <li><button class="icon" data-open="skills"><img src="assets/folder.svg" alt=""><span>Skills</span></button></li>
+    <li><button class="icon" data-open="about"><img src="assets/folder.svg" alt=""><span>About</span></button></li>
+    <li><button class="icon" data-open="contact"><img src="assets/folder.svg" alt=""><span>Contact</span></button></li>
+  </ul>
+
+  <!-- WELCOME -->
+  <section class="win" id="welcome" data-x="6" data-y="4" data-w="640" aria-labelledby="welcome-t">
+    <div class="bar"><span id="welcome-t">welcome.txt</span><button class="close" aria-label="Close welcome">×</button></div>
+    <div class="body welcome">
+      <figure class="photo"><img src="assets/portrait.jpg" alt="Portrait of Sai Shashank in a dark suit"></figure>
+      <div class="hello">
+        <p class="kicker">Hi, I'm Sai Shashank.</p>
+        <h1>I help businesses turn AI into a real advantage.</h1>
+        <p>I trained in visual communication in Chennai and studied Design &amp; Development of Digital Business at University College Cork. Now I bring design thinking to business problems, and every decision on this desktop comes with its reason.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Looking for</dt><dd>Sales, operations and consulting roles in AI and business</dd></div>
+        <div><dt>Strengths</dt><dd>AI fluency · business strategy · communication · design thinking · business operations</dd></div>
+        <div><dt>Studied</dt><dd>MSc, UCC · BSc Visual Communication</dd></div>
+        <div><dt>Based</dt><dd>Dublin, Ireland</dd></div>
+      </dl>
+      <div class="actions">
+        <button class="btn primary" data-open="projects">Open Projects</button>
+        <button class="btn" data-open="contact">Get in touch</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="win" id="projects" data-x="38" data-y="14" data-w="460" hidden aria-labelledby="projects-t">
+    <div class="bar"><span id="projects-t">Projects</span><button class="close" aria-label="Close projects">×</button></div>
+    <div class="body folder">
+      <button class="icon dark" data-open="redrip"><img src="assets/folder.svg" alt=""><span>re:drip</span></button>
+      <button class="icon dark" data-open="swiftly"><img src="assets/folder.svg" alt=""><span>Swiftly</span></button>
+      <p class="status">2 items</p>
+    </div>
+  </section>
+
+  <!-- RE:DRIP -->
+  <section class="win" id="redrip" data-x="22" data-y="8" data-w="720" hidden aria-labelledby="redrip-t">
+    <div class="bar"><span id="redrip-t">re:drip</span><button class="close" aria-label="Close re:drip">×</button></div>
+    <div class="body notebook">
+      <p class="label">Service design · 2026</p>
+      <h2>re:drip: keeping fast fashion in circulation</h2>
+      <dl class="credits">
+        <div><dt>Role</dt><dd>Service designer</dd></div>
+        <div><dt>Team</dt><dd>Five</dd></div>
+        <div><dt>Tools</dt><dd>Miro, Figma Make, Claude, Gemini</dd></div>
+      </dl>
+      <h3>The business problem</h3>
+      <p>A fast-fashion retailer wanted a sustainability pilot that added to its existing lines instead of replacing them, and still appealed to its current customers.</p>
+      <h3>What we found</h3>
+      <p>From 15 structured interviews and a service safari through Cork's high street and charity shops: shoppers want to buy sustainably, but cost, time and trust get in the way.</p>
+      <h3>What we did</h3>
+      <p>Designed a closed-loop service inside the retailer's own app, with resale, upcycling and trade-in credit, plus an in-store kiosk for drop-off. Backed by a service blueprint, journey map and business model canvas.</p>
+      <p class="note">the big call: an ecosystem inside the app, not a separate feature</p>
+      <p class="draft">Draft: we'll sharpen the business outcome together.</p>
+    </div>
+  </section>
+
+  <!-- SWIFTLY -->
+  <section class="win" id="swiftly" data-x="30" data-y="12" data-w="560" hidden aria-labelledby="swiftly-t">
+    <div class="bar"><span id="swiftly-t">Swiftly</span><button class="close" aria-label="Close Swiftly">×</button></div>
+    <div class="body notebook">
+      <p class="label">Project</p>
+      <h2>Swiftly</h2>
+      <p class="note">this page is next: tell me what Swiftly is and we'll write it together</p>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="win" id="experience" data-x="44" data-y="10" data-w="520" hidden aria-labelledby="experience-t">
+    <div class="bar"><span id="experience-t">Experience</span><button class="close" aria-label="Close experience">×</button></div>
+    <div class="body notebook">
+      <ol class="timeline">
+        <li><b>PRC Recruitment</b><span>Role and dates from CV</span></li>
+        <li><b>Introlligent</b><span>Role and dates from CV</span></li>
+        <li><b>Department president</b><span>Details from CV</span></li>
+        <li><b>Committee member, Claude group</b><span>Details from CV</span></li>
+      </ol>
+      <p class="draft">We'll fill these in from your CV.</p>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="win" id="skills" data-x="16" data-y="16" data-w="780" hidden aria-labelledby="skills-t">
+    <div class="bar"><span id="skills-t">Skills</span><button class="close" aria-label="Close skills">×</button></div>
+    <div class="body skills" id="skills-body">
+      <svg class="threads" id="threads" aria-hidden="true"></svg>
+      <div class="words" id="words"></div>
+      <ul class="proof" id="proof"></ul>
+      <p class="hint">Hover or tap a skill to see where it comes from.</p>
+      <p class="draft">Draft links: we'll confirm them together.</p>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="win" id="about" data-x="50" data-y="18" data-w="500" hidden aria-labelledby="about-t">
+    <div class="bar"><span id="about-t">About</span><button class="close" aria-label="Close about">×</button></div>
+    <div class="body notebook">
+      <p>I didn't start in business. I started with a camera, and a curiosity about how images and stories change the way people think. Visual communication taught me to see what people notice. Business school taught me what companies need. AI is where those two meet right now.</p>
+      <p>Outside work: film, music, and making things, like a pixel-art game or two.</p>
+      <p class="draft">Draft: we'll write this together.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="win" id="contact" data-x="56" data-y="24" data-w="420" hidden aria-labelledby="contact-t">
+    <div class="bar"><span id="contact-t">Contact</span><button class="close" aria-label="Close contact">×</button></div>
+    <div class="body notebook contact">
+      <p>Hiring for AI, sales, operations or consulting? Or want to build something together? Say hello.</p>
+      <p class="row"><span>Email</span><a href="mailto:saishashank5151@gmail.com">saishashank5151@gmail.com</a><button class="btn small" id="copy">Copy</button></p>
+      <p class="row"><span>LinkedIn</span><a href="https://www.linkedin.com/in/saisshashank">linkedin.com/in/saisshashank</a></p>
+    </div>
+  </section>
+
+</main>
+
+<script src="js/main.js"></script>
+</body>
+</html>

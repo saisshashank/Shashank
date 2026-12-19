@@ -19,7 +19,7 @@
   --soft: #34322d;
   --mono: 'IBM Plex Mono', ui-monospace, monospace;
   --pixel: 'IBM Plex Mono', ui-monospace, monospace;
-  --serif: 'IBM Plex Mono', ui-monospace, monospace;
+  --serif: 'VT323', 'IBM Plex Mono', ui-monospace, monospace;
 }
 
 /* dark mode: night blueprint, dark paper, cream ink */
@@ -51,7 +51,7 @@ html, body { height: 100%; }
 body {
   margin: 0;
   color: var(--ink);
-  font: 16px/1.55 var(--serif);
+  font: 21px/1.3 var(--serif);
   background-color: var(--blue);
   background-image:
     linear-gradient(var(--line-major) 1px, transparent 1px),
@@ -168,10 +168,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .kicker { margin: 0; font: 14px var(--mono); color: var(--muted); }
 .hello h1 { margin: 4px 0 10px; font: 600 32px/1.1 var(--pixel); letter-spacing: -0.02em; }
-.hello p:last-child { margin: 0; color: var(--soft); font-size: 15px; line-height: 1.5; }
+.hello p:last-child { margin: 0; color: var(--soft); font-size: 20px; line-height: 1.3; }
 .facts { grid-column: 1 / -1; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px; padding: 12px 0 0; border-top: 2px solid var(--rule); }
 .facts dt { font: 12px var(--mono); color: var(--muted); }
-.facts dd { margin: 2px 0 0; font-size: 15px; line-height: 1.4; }
+.facts dd { margin: 2px 0 0; font-size: 20px; line-height: 1.2; }
 .actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 14px; }
 
 /* folder window */
@@ -189,7 +189,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .draft { font: 13px var(--mono); color: var(--muted); margin-top: 18px !important; }
 .credits { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 0 0 6px; padding: 12px 14px; background: var(--card); border: 2px solid var(--edge); }
 .credits dt { font: 12px var(--mono); color: var(--muted); }
-.credits dd { margin: 0; font-size: 15px; }
+.credits dd { margin: 0; font-size: 20px; }
 
 .timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .timeline li { display: grid; padding: 12px 14px; background: var(--card); border: 2px solid var(--edge); }
@@ -219,7 +219,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .word.on { background: var(--yellow); font-style: italic; }
 @keyframes drift { from { transform: translate(0, 0); } to { transform: translate(10px, -6px); } }
 .proof { position: relative; z-index: 2; list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; align-content: start; }
-.proof li { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 6px 12px; font-size: 16px; line-height: 1.3; background: var(--card); border: 2px solid var(--edge); transition: background 0.15s, transform 0.15s; }
+.proof li { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 6px 12px; font-size: 20px; line-height: 1.2; background: var(--card); border: 2px solid var(--edge); transition: background 0.15s, transform 0.15s; }
 .proof li small { order: 2; font: 11px var(--mono); color: var(--muted); white-space: nowrap; }
 .proof li.on { background: var(--yellow); transform: translateX(-4px); }
 .hint, .skills .draft { grid-column: 1 / -1; margin: 0 !important; font: 13px var(--mono); color: var(--muted); position: relative; z-index: 2; }

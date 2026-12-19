@@ -371,3 +371,20 @@ figcaption { font: 12px var(--mono); color: var(--muted); margin-top: 6px; }
 
 .notebook .plain { margin: 0 0 12px; padding-left: 20px; max-width: 62ch; }
 .notebook .plain li { margin-bottom: 4px; }
+
+/* images as mini image-viewer windows: title bar on top, same border and hard shadow as the desktop windows */
+.shots figure, .hero, .taped {
+  display: flex; flex-direction: column;
+  padding: 0; background: var(--paper);
+  border: 2px solid var(--edge); box-shadow: 4px 4px 0 var(--shadow);
+}
+.taped.right, .taped.left { transform: none; }
+.taped::before { content: none; }
+.shots figure figcaption, .hero figcaption, .taped figcaption {
+  order: -1; margin: 0; padding: 4px 8px;
+  background: var(--bar); color: var(--bar-text);
+  font: 500 11px/1.3 var(--mono);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.shots img, .hero img, .taped img { border: 0; }
+.shots { gap: 18px; }

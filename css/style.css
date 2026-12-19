@@ -388,3 +388,4 @@ figcaption { font: 12px var(--mono); color: var(--muted); margin-top: 6px; }
 }
 .shots img, .hero img, .taped img { border: 0; }
 .shots { gap: 18px; }
+.shots { clear: both; }

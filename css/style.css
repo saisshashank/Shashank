@@ -11,7 +11,7 @@
   --pen: #1f3fbf;
   --mono: 'IBM Plex Mono', ui-monospace, monospace;
   --pixel: 'IBM Plex Mono', ui-monospace, monospace;
-  --serif: 'IBM Plex Serif', Georgia, serif;
+  --serif: 'IBM Plex Mono', ui-monospace, monospace;
   --hand: 'Caveat', cursive;
 }
 

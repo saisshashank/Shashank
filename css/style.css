@@ -389,3 +389,10 @@ figcaption { font: 12px var(--mono); color: var(--muted); margin-top: 6px; }
 .shots img, .hero img, .taped img { border: 0; }
 .shots { gap: 18px; }
 .shots { clear: both; }
+/* clearer section headings in case studies */
+.notebook h3 {
+  margin: 34px 0 10px; padding-bottom: 6px;
+  font: 600 18px/1.2 var(--mono); letter-spacing: -0.01em;
+  border-bottom: 2px solid var(--rule); max-width: 62ch;
+}
+.notebook h3::before { content: '▸ '; }

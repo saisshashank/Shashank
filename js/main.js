@@ -108,8 +108,8 @@
     { id: 'swiftly', name: 'Swiftly', kind: 'Project' },
     { id: 'prc', name: 'PRC Recruitment', kind: 'Experience' },
     { id: 'intro', name: 'Introlligent', kind: 'Experience' },
-    { id: 'pres', name: 'Department president', kind: 'Leadership' },
-    { id: 'claude', name: 'Claude group committee', kind: 'Leadership' },
+    { id: 'pres', name: 'Media Club president', kind: 'Leadership' },
+    { id: 'claude', name: 'Claude Builders Club', kind: 'Leadership' },
     { id: 'msc', name: 'MSc, University College Cork', kind: 'Education' },
     { id: 'bsc', name: 'BSc Visual Communication', kind: 'Education' }
   ];

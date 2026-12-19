@@ -110,7 +110,7 @@
     { id: 'intro', name: 'Introlligent', kind: 'Experience' },
     { id: 'pres', name: 'Media Club president', kind: 'Leadership' },
     { id: 'claude', name: 'Claude Builders Club', kind: 'Leadership' },
-    { id: 'msc', name: 'MSc, University College Cork', kind: 'Education' },
+    { id: 'msc', name: 'MSc Digital Business, UCC', kind: 'Education' },
     { id: 'bsc', name: 'BSc Visual Communication', kind: 'Education' }
   ];
   const skills = [

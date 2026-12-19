@@ -333,3 +333,35 @@ html.scroll-view .if-desk, html:not(.scroll-view) .if-scroll { display: none; }
 .scroll-view .items .icon span { text-align: left; }
 .scroll-view .folder { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); }
 @media (max-width: 720px) { .scroll-view .folder { grid-template-columns: minmax(0, 1fr); } }
+
+/* case study extras: app screens, taped photos, outcome numbers */
+.shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 18px 0 6px; }
+.shots figure, .taped { margin: 0; }
+.shots img { display: block; width: 100%; border: 2px solid var(--edge); background: #fff; }
+figcaption { font: 12px var(--mono); color: var(--muted); margin-top: 6px; }
+.taped {
+  position: relative; width: 44%; max-width: 300px;
+  padding: 8px 8px 6px; background: var(--card); border: 2px solid var(--edge);
+  box-shadow: 3px 3px 0 var(--shadow);
+}
+.taped.right { float: right; margin: 6px 0 12px 22px; transform: rotate(1.4deg); }
+.taped.left { float: left; margin: 6px 22px 12px 0; transform: rotate(-1.2deg); }
+.taped::before {
+  content: ''; position: absolute; top: -12px; left: 50%; width: 76px; height: 22px;
+  transform: translateX(-50%) rotate(-3deg); background: rgba(255, 211, 77, 0.75);
+}
+.taped img { display: block; width: 100%; }
+.taped figcaption { font: 20px/1.1 var(--hand); color: var(--pen); }
+.notebook h3 { clear: none; }
+.stats { list-style: none; margin: 10px 0 16px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.stats li { display: grid; gap: 2px; padding: 10px 12px; background: var(--card); border: 2px solid var(--edge); }
+.stats b { font: 600 24px/1.1 var(--pixel); }
+.stats span { font: 12px/1.35 var(--mono); color: var(--muted); }
+.notebook .note, .notebook .draft { clear: both; }
+@media (max-width: 720px) {
+  .shots { gap: 8px; }
+  .taped.right, .taped.left { float: none; width: auto; max-width: 340px; margin: 18px auto 16px; }
+  .stats { grid-template-columns: minmax(0, 1fr); }
+}
+.shots img { aspect-ratio: 420 / 913; object-fit: cover; object-position: top; }
+.taped.left { max-width: 230px; }

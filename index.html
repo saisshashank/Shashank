@@ -91,7 +91,7 @@
     <div class="body folder">
       <div class="items">
         <button class="icon dark" data-open="redrip" data-kind="Service design · 2026" data-desc="A sustainability pilot for a fast-fashion retailer: resale, upcycling and trade-in credit built into the retailer's own app, plus an in-store drop-off kiosk."><img src="assets/folder.svg" alt=""><span>re:drip</span></button>
-        <button class="icon dark" data-open="swiftly" data-kind="Project" data-desc="Details coming soon. We'll write this one together."><img src="assets/folder.svg" alt=""><span>Swiftly</span></button>
+        <button class="icon dark" data-open="swiftly" data-kind="Capstone · 2026" data-desc="Verified road disruption alerts, read out for your route. I led the research and built the business case."><img src="assets/folder.svg" alt=""><span>Swiftly</span></button>
         <button class="icon dark" data-open="agentos" data-kind="Project" data-desc="Details coming soon. We'll write this one together."><img src="assets/folder.svg" alt=""><span>Agent OS</span></button>
       </div>
       <aside class="preview notebook" aria-live="polite">
@@ -128,13 +128,47 @@
   </section>
 
   <!-- SWIFTLY -->
-  <section class="win subpage" id="swiftly" data-parent="projects" data-x="30" data-y="12" data-w="560" hidden aria-labelledby="swiftly-t">
+  <section class="win subpage" id="swiftly" data-parent="projects" data-x="26" data-y="6" data-w="780" hidden aria-labelledby="swiftly-t">
     <div class="bar"><span id="swiftly-t">Swiftly</span><button class="close" aria-label="Close Swiftly">×</button></div>
     <div class="body notebook">
       <button class="btn small back" data-back>← All projects</button>
-      <p class="label">Project</p>
-      <h2>Swiftly</h2>
-      <p class="note">this page is next: tell me what Swiftly is and we'll write it together</p>
+      <p class="label">Capstone · University College Cork · 2026</p>
+      <h2>Swiftly: verified road disruptions, read out for your route</h2>
+      <dl class="credits">
+        <div><dt>My role</dt><dd>Business &amp; AI research lead</dd></div>
+        <div><dt>Team</dt><dd>Five</dd></div>
+        <div><dt>Brief from</dt><dd>HSE South emergency management</dd></div>
+        <div><dt>Built with</dt><dd>Figma, React Native, FastAPI, Claude API</dd></div>
+      </dl>
+
+      <div class="shots">
+        <figure><img src="assets/swiftly/screen-map.jpg" alt="Swiftly driver screen: a map of Cork with the route and its disruptions listed below" loading="lazy"><figcaption>Driver map</figcaption></figure>
+        <figure><img src="assets/swiftly/screen-radio.jpg" alt="Route Radio screen: a play button and the current spoken alert about a road disruption" loading="lazy"><figcaption>Route Radio</figcaption></figure>
+        <figure><img src="assets/swiftly/screen-incident.jpg" alt="Incident detail screen for N22 flooding, with location, status and an AI verification note" loading="lazy"><figcaption>Incident detail</figcaption></figure>
+      </div>
+
+      <h3>The business problem</h3>
+      <p>In Ireland, news about road disruptions is scattered across social media, official channels and navigation apps, and nothing verifies it. Drivers check several apps and still can't decide which way to go. Emergency coordinators keep track of incidents through phone calls. A single severe weather event costs the country about €700 million in lost output.</p>
+
+      <h3>What we found</h3>
+      <figure class="taped right"><img src="assets/swiftly/storyboard.jpg" alt="Hand-drawn storyboard: a driver hears a black ice warning mid-route and takes a suggested detour" loading="lazy"><figcaption>my storyboard: a black ice warning, mid-drive</figcaption></figure>
+      <p>We ran 17 surveys and 11 interviews with road users and emergency personnel. People don't need better maps. They need verified information about their own route, through a channel they can trust.</p>
+      <p>I mapped six competitors, from Google Maps and Waze to TII and Vaisala. None combined road coverage, real-time detection, official data and public delivery. Audio had been empty since AA Roadwatch stopped its radio reports in 2021.</p>
+
+      <h3>What we built</h3>
+      <p>Route Radio is a personalised AI audio broadcast for your route. It comes with a colour-coded live map and a week-ahead view, across three interfaces: one each for drivers, passengers and emergency personnel. Community reports reach the broadcast only after emergency personnel have verified them.</p>
+      <p>My part: I led ideation, owned the Value Proposition Canvas, and set the creative direction for a three-tier alert sound system based on research into how urgent a sound should feel. I also built the business case: market sizing, revenue model and go-to-market.</p>
+
+      <h3>The outcome</h3>
+      <ul class="stats">
+        <li><b>7.9/10</b><span>ease of use, from 11 testers</span></li>
+        <li><b>9 of 11</b><span>said it would change how they travel</span></li>
+        <li><b>€805K–995K</b><span>projected yearly revenue by year three</span></li>
+      </ul>
+      <figure class="taped left"><img src="assets/swiftly/market.jpg" alt="Market sizing diagram: global navigation apps, the European real-time traffic market, and Ireland as the first market" loading="lazy"><figcaption>Ireland first, then Europe</figcaption></figure>
+      <p>A coded MVP showed the full loop working: a community report, verification by emergency staff, then a spoken alert on the driver's route. The revenue comes from a freemium app, licences for institutions and in-app advertising.</p>
+      <p class="note">the big call: claim the audio channel nobody had held since AA Roadwatch went quiet</p>
+      <p class="draft">Draft: tell me if that's the right big call.</p>
     </div>
   </section>
 

@@ -93,6 +93,7 @@
         <button class="icon dark" data-open="redrip" data-kind="Service design · 2026" data-desc="A sustainability pilot for a fast-fashion retailer: resale, upcycling and trade-in credit built into the retailer's own app, plus an in-store drop-off kiosk."><img src="assets/folder.svg" alt=""><span>re:drip</span></button>
         <button class="icon dark" data-open="swiftly" data-kind="Capstone · 2026" data-desc="Verified road disruption alerts, read out for your route. I led the research and built the business case."><img src="assets/folder.svg" alt=""><span>Swiftly</span></button>
         <button class="icon dark" data-open="agentos" data-kind="Build · 2026" data-desc="A white-label platform that lets agencies sell AI agents under their own brand. Designed, priced and built solo."><img src="assets/folder.svg" alt=""><span>Agent OS</span></button>
+        <button class="icon dark" data-open="businesscases" data-kind="Folder · 2 items" data-desc="Two strategy pieces: an AI career agent for a university, and an asset tracking system for an IT firm."><img src="assets/folder.svg" alt=""><span>Business cases</span></button>
       </div>
       <aside class="preview notebook" aria-live="polite">
         <p class="label pv-kind"></p>
@@ -100,7 +101,7 @@
         <p class="pv-desc"></p>
         <p class="pv-go">Click the folder to open the project</p>
       </aside>
-      <p class="status">3 items</p>
+      <p class="status">4 items</p>
     </div>
   </section>
 
@@ -196,6 +197,93 @@
       <figure class="taped left"><img src="assets/agentos/architecture.jpg" alt="System architecture: users, clients and admins send requests through the internet to the Django server, which reads and writes the SQLite database" loading="lazy"><figcaption>how a request flows</figcaption></figure>
       <p>I used Claude Code to generate the front end and directed the design myself. I followed CRAP principles for the layout and kept the spacing consistent, so the app is responsive and accessible.</p>
       <p class="draft">Draft: tell me what to change.</p>
+    </div>
+  </section>
+
+  <!-- BUSINESS CASES -->
+  <section class="win" id="businesscases" data-x="42" data-y="16" data-w="560" hidden aria-labelledby="businesscases-t">
+    <div class="bar"><span id="businesscases-t">Business cases</span><button class="close" aria-label="Close business cases">×</button></div>
+    <div class="body folder">
+      <div class="items">
+        <button class="icon dark" data-open="orbit" data-kind="AI strategy · 2026" data-desc="A business case for an AI career agent that lets a university give every student personal guidance, then license it to others."><img src="assets/folder.svg" alt=""><span>Orbit</span></button>
+        <button class="icon dark" data-open="singularity" data-kind="Systems analysis · 2025" data-desc="Specifying an asset tracking system to replace an IT firm's paper binders and wasted site visits."><img src="assets/folder.svg" alt=""><span>Singularity</span></button>
+      </div>
+      <aside class="preview" aria-live="polite">
+        <p class="label pv-kind"></p>
+        <p class="pv-title"></p>
+        <p class="pv-desc"></p>
+        <p class="pv-go">Click the folder to open it</p>
+      </aside>
+      <p class="status">2 items</p>
+    </div>
+  </section>
+
+  <!-- ORBIT -->
+  <section class="win subpage" id="orbit" data-parent="businesscases" data-x="28" data-y="8" data-w="720" hidden aria-labelledby="orbit-t">
+    <div class="bar"><span id="orbit-t">Orbit</span><button class="close" aria-label="Close Orbit">×</button></div>
+    <div class="body notebook">
+      <button class="btn small back" data-back>← All business cases</button>
+      <p class="label">Business case · Business Models for Disruptive Technology, UCC · 2026</p>
+      <h2>Orbit: an AI career agent that scales personal guidance</h2>
+      <dl class="credits">
+        <div><dt>My role</dt><dd>Solo business case</dd></div>
+        <div><dt>Brief</dt><dd>A university careers service (case study)</dd></div>
+        <div><dt>Focus</dt><dd>Agentic AI, business models</dd></div>
+      </dl>
+
+      <h3>The business problem</h3>
+      <p>As enrolment grows, a university careers team can't keep up, and hiring more advisors doesn't fix it. Appointments book out, opening hours are fixed, and students miss internship and graduate deadlines. International students are hit hardest, because they also need answers on visas and eligibility.</p>
+
+      <h3>The recommendation</h3>
+      <figure class="taped right"><img src="assets/cases/orbit-stakeholders.jpg" alt="Stakeholder map with students, career advisors and the university at the core, surrounded by involved and informed groups" loading="lazy"><figcaption>who Orbit serves, and who it touches</figcaption></figure>
+      <p>Orbit is a vertical AI agent that gets to know the student first, covering their interests, values and skills, before it suggests any career. It acts as a guide rather than a director, so pathways stay open. Advisors get their time back for the complex cases that need a person.</p>
+      <p>The plan has three phases. First, a controlled pilot to test the profiling and conversation quality. Next, building Orbit into the careers team's daily work. Finally, licensing it to other universities in Ireland and the UK as a new revenue stream.</p>
+
+      <h3>The targets I set</h3>
+      <ul class="stats">
+        <li><b>10×</b><span>more students reached per advisor</span></li>
+        <li><b>80%+</b><span>accuracy for student profiles</span></li>
+        <li><b>&lt;15 min</b><span>to a student's first career insights</span></li>
+      </ul>
+
+      <h3>The risks I flagged</h3>
+      <ul class="plain">
+        <li>Students may be wary of sharing personal details with an AI.</li>
+        <li>A profile could be read as a final verdict on someone's career.</li>
+        <li>Advisors may see Orbit as a threat to their role.</li>
+        <li>Career and personality data is sensitive, so GDPR has to be built in from day one.</li>
+        <li>Universities are slow to buy, which can delay adoption.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SINGULARITY -->
+  <section class="win subpage" id="singularity" data-parent="businesscases" data-x="32" data-y="10" data-w="720" hidden aria-labelledby="singularity-t">
+    <div class="bar"><span id="singularity-t">Singularity</span><button class="close" aria-label="Close Singularity">×</button></div>
+    <div class="body notebook">
+      <button class="btn small back" data-back>← All business cases</button>
+      <p class="label">Business case · Systems Analysis, UCC · 2025</p>
+      <h2>Singularity: from paper binders to an asset tracking system</h2>
+      <dl class="credits">
+        <div><dt>My role</dt><dd>Solo systems analyst</dd></div>
+        <div><dt>Client</dt><dd>An IT consulting firm (case study)</dd></div>
+        <div><dt>Planned budget</dt><dd>$101,300</dd></div>
+      </dl>
+
+      <h3>The business problem</h3>
+      <p>The firm kept every client's hardware, software settings and warranty details in three-ring binders full of handwritten notes. Technicians turned up on site without the right passwords or settings and lost billable hours. Requests came in by phone and email, so clients waited hours for a reply.</p>
+
+      <h3>What I proposed</h3>
+      <figure class="taped right"><img src="assets/cases/singularity-activity.jpg" alt="Activity diagram showing how a technician and the system resolve a service request" loading="lazy"><figcaption>how a service request gets resolved</figcaption></figure>
+      <p>I proposed an asset management system with three parts:</p>
+      <ul class="plain">
+        <li>A technician app with barcode scanning, which tracks each component from check-in to installation.</li>
+        <li>A web portal where clients send requests and follow their status live.</li>
+        <li>A separate internal store for sensitive data like passwords, synced to technicians' devices for offline use.</li>
+      </ul>
+
+      <h3>How I specified it</h3>
+      <p>I mapped problems to objectives and constraints, then wrote the requirements. From there I modelled the system with use cases, an entity relationship model, and activity and class diagrams. Personas, scenarios and user stories kept it grounded in the technicians and clients who would use it.</p>
     </div>
   </section>
 

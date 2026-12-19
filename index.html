@@ -92,7 +92,7 @@
       <div class="items">
         <button class="icon dark" data-open="redrip" data-kind="Service design · 2026" data-desc="A sustainability pilot for a fast-fashion retailer: resale, upcycling and trade-in credit built into the retailer's own app, plus an in-store drop-off kiosk."><img src="assets/folder.svg" alt=""><span>re:drip</span></button>
         <button class="icon dark" data-open="swiftly" data-kind="Capstone · 2026" data-desc="Verified road disruption alerts, read out for your route. I led the research and built the business case."><img src="assets/folder.svg" alt=""><span>Swiftly</span></button>
-        <button class="icon dark" data-open="agentos" data-kind="Project" data-desc="Details coming soon. We'll write this one together."><img src="assets/folder.svg" alt=""><span>Agent OS</span></button>
+        <button class="icon dark" data-open="agentos" data-kind="Build · 2026" data-desc="A white-label platform that lets agencies sell AI agents under their own brand. Designed, priced and built solo."><img src="assets/folder.svg" alt=""><span>Agent OS</span></button>
       </div>
       <aside class="preview notebook" aria-live="polite">
         <p class="label pv-kind"></p>
@@ -173,13 +173,33 @@
   </section>
 
   <!-- AGENT OS -->
-  <section class="win subpage" id="agentos" data-parent="projects" data-x="34" data-y="16" data-w="560" hidden aria-labelledby="agentos-t">
+  <section class="win subpage" id="agentos" data-parent="projects" data-x="30" data-y="8" data-w="760" hidden aria-labelledby="agentos-t">
     <div class="bar"><span id="agentos-t">Agent OS</span><button class="close" aria-label="Close Agent OS">×</button></div>
     <div class="body notebook">
       <button class="btn small back" data-back>← All projects</button>
-      <p class="label">Project</p>
-      <h2>Agent OS</h2>
-      <p class="note">we'll write this one from your project documents</p>
+      <p class="label">Build · Web development module, UCC · 2026</p>
+      <h2>Agent OS: a white-label platform for selling AI agents</h2>
+      <dl class="credits">
+        <div><dt>My role</dt><dd>Solo: idea, design and build</dd></div>
+        <div><dt>Stack</dt><dd>Django, SQLite, HTML/CSS</dd></div>
+        <div><dt>Built with</dt><dd>Claude Code</dd></div>
+      </dl>
+
+      <figure class="hero"><img src="assets/agentos/landing.jpg" alt="Agent OS landing page: 'Sell AI services under your brand' with a preview of an agency dashboard" loading="lazy"><figcaption>The public landing page</figcaption></figure>
+
+      <h3>The idea</h3>
+      <p>Agencies want to sell AI services, but building the infrastructure behind them is out of reach for most. Agent OS lets an agency deploy ready-made agents for SEO, lead generation and support to its clients under its own brand, and keep the margin.</p>
+
+      <h3>The business model</h3>
+      <figure class="taped right"><img src="assets/agentos/admin.jpg" alt="Admin portal listing AI agents with category, price and status" loading="lazy"><figcaption>the admin portal</figcaption></figure>
+      <p>There are three subscription tiers, from $49 to $399 a month, priced by how many clients and agents an agency runs. Agencies set their own markup on top. High-impact AI actions wait for the client's approval, so a person stays in control.</p>
+
+      <h3>What I built</h3>
+      <p>The app has three access levels: a public site with pricing, a client dashboard showing that client's agents, and an admin portal for adding agents, managing clients and assigning agents to them. Django handles each request, and SQLite stores agents, users and the links between them. Forms check their input before anything is saved.</p>
+      <figure class="taped left"><img src="assets/agentos/architecture.jpg" alt="System architecture: users, clients and admins send requests through the internet to the Django server, which reads and writes the SQLite database" loading="lazy"><figcaption>how a request flows</figcaption></figure>
+      <p>I used Claude Code to generate the front end and directed the design myself. I followed CRAP principles for the layout and kept the spacing consistent, so the app is responsive and accessible.</p>
+      <p class="note">built for a module, priced like a real product</p>
+      <p class="draft">Draft: tell me what to change.</p>
     </div>
   </section>
 

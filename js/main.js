@@ -4,12 +4,14 @@
   const desktop = $('#desktop');
   const phone = matchMedia('(max-width: 720px)');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const root = document.documentElement;
+  const scrolling = () => root.classList.contains('scroll-view');
   let z = 10;
 
   /* ---------- windows ---------- */
 
   function place(win) {
-    if (win.dataset.placed || phone.matches) return;
+    if (win.dataset.placed || phone.matches || scrolling()) return;
     const r = desktop.getBoundingClientRect();
     const w = Math.min(+win.dataset.w || 520, r.width - 32);
     win.style.width = w + 'px';
@@ -27,8 +29,13 @@
   }
 
   function open(id, quiet) {
-    const win = document.getElementById(id);
+    let win = document.getElementById(id);
     if (!win) return;
+    if (scrolling()) {
+      if (id === 'projects') win = document.getElementById('redrip');
+      if (!quiet) win.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth' });
+      return;
+    }
     const wasHidden = win.hidden;
     win.hidden = false;
     place(win);
@@ -54,7 +61,7 @@
   });
 
   document.addEventListener('keydown', e => {
-    if (e.key !== 'Escape') return;
+    if (e.key !== 'Escape' || scrolling()) return;
     const win = e.target.closest?.('.win') || $('.win.front:not([hidden])');
     if (win) close(win);
   });
@@ -63,7 +70,7 @@
     win.addEventListener('pointerdown', () => front(win));
     const bar = $('.bar', win);
     bar.addEventListener('pointerdown', e => {
-      if (phone.matches || e.target.closest('button')) return;
+      if (phone.matches || scrolling() || e.target.closest('button')) return;
       const r = desktop.getBoundingClientRect();
       const sx = e.clientX - win.offsetLeft, sy = e.clientY - win.offsetTop;
       win.classList.add('dragging');
@@ -122,7 +129,7 @@
     svg.innerHTML = '';
     $$('.word', words).forEach(w => w.classList.toggle('on', +w.dataset.i === active));
     $$('li', list).forEach(li => li.classList.toggle('on', active !== null && skills[active].links.includes(li.dataset.id)));
-    if (active === null || body.closest('.win').hidden) return;
+    if (active === null || (body.closest('.win').hidden && !scrolling())) return;
     const b = body.getBoundingClientRect();
     const from = $(`.word[data-i="${active}"]`, words).getBoundingClientRect();
     const narrow = b.width < 560;
@@ -240,6 +247,43 @@
   function stopBlueprint() { clearInterval(timer); timer = null; bp.innerHTML = ''; }
   still.addEventListener('change', startBlueprint);
   startBlueprint();
+
+  /* ---------- menubar: dark mode + desktop/scroll switch ---------- */
+
+  const save = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+  const themeBtn = $('#theme'), viewBtn = $('#view');
+
+  function showTheme() {
+    const dark = root.dataset.theme === 'dark';
+    $('.lbl', themeBtn).textContent = dark ? ' Light' : ' Dark';
+    themeBtn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+  }
+  themeBtn.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    save('theme', root.dataset.theme);
+    showTheme();
+  });
+
+  function showView() {
+    const scroll = scrolling();
+    $('.lbl-short', viewBtn).textContent = scroll ? 'Desktop' : 'Scroll';
+    viewBtn.setAttribute('aria-label', scroll ? 'Switch to desktop view' : 'Switch to scroll view');
+  }
+  viewBtn.addEventListener('click', () => {
+    const scroll = !scrolling();
+    root.classList.toggle('scroll-view', scroll);
+    save('view', scroll ? 'scroll' : 'desktop');
+    showView();
+    scrollTo(0, 0);
+    if (!scroll) {
+      $$('.win').forEach(w => { if (!w.hidden) place(w); });
+      const top = $$('.win:not([hidden])').sort((x, y) => y.style.zIndex - x.style.zIndex)[0];
+      top ? front(top) : open('welcome', true);
+    }
+    requestAnimationFrame(() => drawThreads(false));
+  });
+  showTheme();
+  showView();
 
   /* ---------- start: welcome window open ---------- */
 

@@ -289,24 +289,28 @@
 
   /* ---------- projects: hover preview, and pages in scroll view ---------- */
 
-  const pages = ['redrip', 'swiftly'];
-  const items = $$('#projects .items .icon');
-  function preview(btn) {
-    items.forEach(b => b.classList.toggle('on', b === btn));
-    $('#pv-kind').textContent = btn.dataset.kind;
-    $('#pv-title').textContent = $('span', btn).textContent;
-    $('#pv-desc').textContent = btn.dataset.desc;
-  }
-  items.forEach(b => ['pointerenter', 'focus'].forEach(ev => b.addEventListener(ev, () => preview(b))));
-  preview(items[0]);
+  const pages = $$('.win.subpage').map(w => w.id);
+  $$('.folder').forEach(folder => {
+    const items = $$('.items .icon', folder), pv = $('.preview', folder);
+    if (!pv) return;
+    const preview = btn => {
+      items.forEach(b => b.classList.toggle('on', b === btn));
+      $('.pv-kind', pv).textContent = btn.dataset.kind;
+      $('.pv-title', pv).textContent = $('span', btn).textContent;
+      $('.pv-desc', pv).textContent = btn.dataset.desc;
+    };
+    items.forEach(b => ['pointerenter', 'focus'].forEach(ev => b.addEventListener(ev, () => preview(b))));
+    preview(items[0]);
+  });
 
   let pushed = false;
-  function leavePage(toProjects) {
+  function leavePage(toParent) {
+    const cur = $('.win.current');
     root.classList.remove('page-view');
     pushed = false;
     $$('.win.current').forEach(w => w.classList.remove('current'));
     if (location.hash) history.replaceState(null, '', location.pathname + location.search);
-    if (toProjects) $('#projects').scrollIntoView();
+    if (toParent && cur) document.getElementById(cur.dataset.parent).scrollIntoView();
     requestAnimationFrame(() => drawThreads(false));
   }
   function route() {

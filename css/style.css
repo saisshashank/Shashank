@@ -329,9 +329,12 @@ html.scroll-view .if-desk, html:not(.scroll-view) .if-scroll { display: none; }
 .page-view .desktop > .win:not(.current) { display: none !important; }
 .page-view .back { display: inline-block; margin-bottom: 18px; }
 .page-view .win.current .body { padding-top: 22px; }
-.scroll-view:not(.page-view) #redrip, .scroll-view:not(.page-view) #swiftly { display: none; }
-.scroll-view .win#projects, .scroll-view .win#projects[hidden] { display: flex; }
+.scroll-view:not(.page-view) .win.subpage { display: none; }
 
 @media (max-width: 720px) {
   .scroll-view .folder { grid-template-columns: minmax(0, 1fr); }
 }
+.scroll-view .items .icon img { flex: none; }
+.scroll-view .items .icon span { text-align: left; }
+.scroll-view .folder { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); }
+@media (max-width: 720px) { .scroll-view .folder { grid-template-columns: minmax(0, 1fr); } }

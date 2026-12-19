@@ -86,9 +86,9 @@
         <button class="icon dark" data-open="swiftly" data-kind="Project" data-desc="Details coming soon. We'll write this one together."><img src="assets/folder.svg" alt=""><span>Swiftly</span></button>
       </div>
       <aside class="preview notebook" aria-live="polite">
-        <p class="label" id="pv-kind"></p>
-        <p class="pv-title" id="pv-title"></p>
-        <p class="pv-desc" id="pv-desc"></p>
+        <p class="label pv-kind"></p>
+        <p class="pv-title"></p>
+        <p class="pv-desc"></p>
         <p class="pv-go">Click the folder to open the project</p>
       </aside>
       <p class="status">2 items</p>
@@ -96,7 +96,7 @@
   </section>
 
   <!-- RE:DRIP -->
-  <section class="win" id="redrip" data-x="22" data-y="8" data-w="720" hidden aria-labelledby="redrip-t">
+  <section class="win subpage" id="redrip" data-parent="projects" data-x="22" data-y="8" data-w="720" hidden aria-labelledby="redrip-t">
     <div class="bar"><span id="redrip-t">re:drip</span><button class="close" aria-label="Close re:drip">×</button></div>
     <div class="body notebook">
       <button class="btn small back" data-back>← All projects</button>
@@ -119,7 +119,7 @@
   </section>
 
   <!-- SWIFTLY -->
-  <section class="win" id="swiftly" data-x="30" data-y="12" data-w="560" hidden aria-labelledby="swiftly-t">
+  <section class="win subpage" id="swiftly" data-parent="projects" data-x="30" data-y="12" data-w="560" hidden aria-labelledby="swiftly-t">
     <div class="bar"><span id="swiftly-t">Swiftly</span><button class="close" aria-label="Close Swiftly">×</button></div>
     <div class="body notebook">
       <button class="btn small back" data-back>← All projects</button>
@@ -130,16 +130,62 @@
   </section>
 
   <!-- EXPERIENCE -->
-  <section class="win" id="experience" data-x="44" data-y="10" data-w="520" hidden aria-labelledby="experience-t">
+  <section class="win" id="experience" data-x="44" data-y="10" data-w="560" hidden aria-labelledby="experience-t">
     <div class="bar"><span id="experience-t">Experience</span><button class="close" aria-label="Close experience">×</button></div>
+    <div class="body folder">
+      <div class="items">
+        <button class="icon dark" data-open="prc" data-kind="Work" data-desc="Role, dates and what you achieved there, from your CV."><img src="assets/folder.svg" alt=""><span>PRC Recruitment</span></button>
+        <button class="icon dark" data-open="introlligent" data-kind="Work" data-desc="Role, dates and what you achieved there, from your CV."><img src="assets/folder.svg" alt=""><span>Introlligent</span></button>
+        <button class="icon dark" data-open="president" data-kind="Leadership" data-desc="What you led as president and what changed, from your CV."><img src="assets/folder.svg" alt=""><span>Department president</span></button>
+        <button class="icon dark" data-open="claudegroup" data-kind="Leadership" data-desc="Your part on the committee and what it ran, from your CV."><img src="assets/folder.svg" alt=""><span>Committee member, Claude group</span></button>
+      </div>
+      <aside class="preview notebook" aria-live="polite">
+        <p class="label pv-kind"></p>
+        <p class="pv-title"></p>
+        <p class="pv-desc"></p>
+        <p class="pv-go">Click the folder to open it</p>
+      </aside>
+      <p class="status">4 items</p>
+    </div>
+  </section>
+
+  <section class="win subpage" id="prc" data-parent="experience" data-x="40" data-y="12" data-w="560" hidden aria-labelledby="prc-t">
+    <div class="bar"><span id="prc-t">PRC Recruitment</span><button class="close" aria-label="Close PRC Recruitment">×</button></div>
     <div class="body notebook">
-      <ol class="timeline">
-        <li><b>PRC Recruitment</b><span>Role and dates from CV</span></li>
-        <li><b>Introlligent</b><span>Role and dates from CV</span></li>
-        <li><b>Department president</b><span>Details from CV</span></li>
-        <li><b>Committee member, Claude group</b><span>Details from CV</span></li>
-      </ol>
-      <p class="draft">We'll fill these in from your CV.</p>
+      <button class="btn small back" data-back>← All experience</button>
+      <p class="label">Work</p>
+      <h2>PRC Recruitment</h2>
+      <p class="note">we'll fill this in from your CV: what you did, and what changed because of it</p>
+    </div>
+  </section>
+
+  <section class="win subpage" id="introlligent" data-parent="experience" data-x="43" data-y="15" data-w="560" hidden aria-labelledby="introlligent-t">
+    <div class="bar"><span id="introlligent-t">Introlligent</span><button class="close" aria-label="Close Introlligent">×</button></div>
+    <div class="body notebook">
+      <button class="btn small back" data-back>← All experience</button>
+      <p class="label">Work</p>
+      <h2>Introlligent</h2>
+      <p class="note">we'll fill this in from your CV: what you did, and what changed because of it</p>
+    </div>
+  </section>
+
+  <section class="win subpage" id="president" data-parent="experience" data-x="46" data-y="18" data-w="560" hidden aria-labelledby="president-t">
+    <div class="bar"><span id="president-t">Department president</span><button class="close" aria-label="Close Department president">×</button></div>
+    <div class="body notebook">
+      <button class="btn small back" data-back>← All experience</button>
+      <p class="label">Leadership</p>
+      <h2>Department president</h2>
+      <p class="note">we'll fill this in from your CV: what you did, and what changed because of it</p>
+    </div>
+  </section>
+
+  <section class="win subpage" id="claudegroup" data-parent="experience" data-x="49" data-y="21" data-w="560" hidden aria-labelledby="claudegroup-t">
+    <div class="bar"><span id="claudegroup-t">Committee member, Claude group</span><button class="close" aria-label="Close Committee member, Claude group">×</button></div>
+    <div class="body notebook">
+      <button class="btn small back" data-back>← All experience</button>
+      <p class="label">Leadership</p>
+      <h2>Committee member, Claude group</h2>
+      <p class="note">we'll fill this in from your CV: what you did, and what changed because of it</p>
     </div>
   </section>
 

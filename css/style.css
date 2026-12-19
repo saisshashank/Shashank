@@ -301,3 +301,11 @@ html.scroll-view body { overflow: auto; }
 
 /* desktop view: the folder icons are the navigation, so the bar drops the section names */
 html:not(.scroll-view) .menu { display: none; }
+
+/* icon buttons on the right of the bar */
+.ib { display: inline-grid; place-items: center; width: 34px; height: 30px; padding: 0 !important; }
+.ib svg { display: block; }
+.menubar .toggle { border: 2px solid transparent; }
+.menubar .toggle:hover { border-color: var(--edge); }
+html[data-theme='dark'] .if-light, html:not([data-theme='dark']) .if-dark,
+html.scroll-view .if-desk, html:not(.scroll-view) .if-scroll { display: none; }

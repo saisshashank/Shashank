@@ -255,7 +255,7 @@
 
   function showTheme() {
     const dark = root.dataset.theme === 'dark';
-    $('.lbl', themeBtn).textContent = dark ? ' Light' : ' Dark';
+    themeBtn.title = dark ? 'Light mode' : 'Dark mode';
     themeBtn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
   }
   themeBtn.addEventListener('click', () => {
@@ -266,7 +266,7 @@
 
   function showView() {
     const scroll = scrolling();
-    $('.lbl-short', viewBtn).textContent = scroll ? 'Desktop' : 'Scroll';
+    viewBtn.title = scroll ? 'Desktop view' : 'Scroll view';
     viewBtn.setAttribute('aria-label', scroll ? 'Switch to desktop view' : 'Switch to scroll view');
   }
   viewBtn.addEventListener('click', () => {

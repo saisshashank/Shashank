@@ -396,3 +396,15 @@ figcaption { font: 12px var(--mono); color: var(--muted); margin-top: 6px; }
   border-bottom: 2px solid var(--rule); max-width: 62ch;
 }
 .notebook h3::before { content: '▸ '; }
+
+/* contact: three big pixel icons */
+.reach { list-style: none; margin: 18px 0 4px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.reach a {
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  padding: 18px 8px 14px; color: var(--ink); text-decoration: none;
+  background: var(--card); border: 2px solid var(--edge); box-shadow: 4px 4px 0 var(--shadow);
+}
+.reach a:hover, .reach a:focus-visible { background: var(--yellow); color: #161616; }
+.reach a:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--shadow); }
+.reach svg { display: block; }
+.reach span { font: 500 14px var(--mono); }

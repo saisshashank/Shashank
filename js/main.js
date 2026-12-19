@@ -171,18 +171,6 @@
   list.addEventListener('transitionend', () => drawThreads(false));
   new ResizeObserver(() => drawThreads(false)).observe(body);
 
-  /* ---------- copy email ---------- */
-
-  $('#copy').addEventListener('click', async e => {
-    try {
-      await navigator.clipboard.writeText('saishashank5151@gmail.com');
-      e.target.textContent = 'Copied';
-    } catch {
-      e.target.textContent = 'Select and copy';
-    }
-    setTimeout(() => { e.target.textContent = 'Copy'; }, 2000);
-  });
-
   /* ---------- menubar: dark mode + desktop/scroll switch ---------- */
 
   const save = (k, v) => { try { localStorage.setItem(k, v); } catch {} };

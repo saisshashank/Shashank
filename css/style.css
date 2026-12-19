@@ -66,11 +66,6 @@ body {
 button { font: inherit; color: inherit; cursor: pointer; }
 :focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
 
-/* living blueprint layer */
-.blueprint { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.blueprint line, .blueprint path { stroke: rgba(255, 255, 255, 0.55); stroke-width: 1; fill: none; }
-.blueprint text { fill: rgba(255, 255, 255, 0.6); font: 11px var(--mono); }
-
 /* menu bar */
 .menubar {
   position: fixed; top: 0; left: 0; right: 0; z-index: 1000;

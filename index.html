@@ -81,8 +81,16 @@
   <section class="win" id="projects" data-x="38" data-y="14" data-w="460" hidden aria-labelledby="projects-t">
     <div class="bar"><span id="projects-t">Projects</span><button class="close" aria-label="Close projects">×</button></div>
     <div class="body folder">
-      <button class="icon dark" data-open="redrip"><img src="assets/folder.svg" alt=""><span>re:drip</span></button>
-      <button class="icon dark" data-open="swiftly"><img src="assets/folder.svg" alt=""><span>Swiftly</span></button>
+      <div class="items">
+        <button class="icon dark" data-open="redrip" data-kind="Service design · 2026" data-desc="A sustainability pilot for a fast-fashion retailer: resale, upcycling and trade-in credit built into the retailer's own app, plus an in-store drop-off kiosk."><img src="assets/folder.svg" alt=""><span>re:drip</span></button>
+        <button class="icon dark" data-open="swiftly" data-kind="Project" data-desc="Details coming soon. We'll write this one together."><img src="assets/folder.svg" alt=""><span>Swiftly</span></button>
+      </div>
+      <aside class="preview notebook" aria-live="polite">
+        <p class="label" id="pv-kind"></p>
+        <p class="pv-title" id="pv-title"></p>
+        <p class="pv-desc" id="pv-desc"></p>
+        <p class="pv-go">Click the folder to open the project</p>
+      </aside>
       <p class="status">2 items</p>
     </div>
   </section>
@@ -91,6 +99,7 @@
   <section class="win" id="redrip" data-x="22" data-y="8" data-w="720" hidden aria-labelledby="redrip-t">
     <div class="bar"><span id="redrip-t">re:drip</span><button class="close" aria-label="Close re:drip">×</button></div>
     <div class="body notebook">
+      <button class="btn small back" data-back>← All projects</button>
       <p class="label">Service design · 2026</p>
       <h2>re:drip: keeping fast fashion in circulation</h2>
       <dl class="credits">
@@ -113,6 +122,7 @@
   <section class="win" id="swiftly" data-x="30" data-y="12" data-w="560" hidden aria-labelledby="swiftly-t">
     <div class="bar"><span id="swiftly-t">Swiftly</span><button class="close" aria-label="Close Swiftly">×</button></div>
     <div class="body notebook">
+      <button class="btn small back" data-back>← All projects</button>
       <p class="label">Project</p>
       <h2>Swiftly</h2>
       <p class="note">this page is next: tell me what Swiftly is and we'll write it together</p>

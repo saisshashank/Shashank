@@ -32,7 +32,8 @@
     let win = document.getElementById(id);
     if (!win) return;
     if (scrolling()) {
-      if (id === 'projects') win = document.getElementById('redrip');
+      if (pages.includes(id)) { pushed = true; location.hash = 'project/' + id; return; }
+      if (root.classList.contains('page-view')) leavePage();
       if (!quiet) win.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth' });
       return;
     }
@@ -271,6 +272,7 @@
   }
   viewBtn.addEventListener('click', () => {
     const scroll = !scrolling();
+    if (root.classList.contains('page-view')) leavePage();
     root.classList.toggle('scroll-view', scroll);
     save('view', scroll ? 'scroll' : 'desktop');
     showView();
@@ -285,8 +287,50 @@
   showTheme();
   showView();
 
+  /* ---------- projects: hover preview, and pages in scroll view ---------- */
+
+  const pages = ['redrip', 'swiftly'];
+  const items = $$('#projects .items .icon');
+  function preview(btn) {
+    items.forEach(b => b.classList.toggle('on', b === btn));
+    $('#pv-kind').textContent = btn.dataset.kind;
+    $('#pv-title').textContent = $('span', btn).textContent;
+    $('#pv-desc').textContent = btn.dataset.desc;
+  }
+  items.forEach(b => ['pointerenter', 'focus'].forEach(ev => b.addEventListener(ev, () => preview(b))));
+  preview(items[0]);
+
+  let pushed = false;
+  function leavePage(toProjects) {
+    root.classList.remove('page-view');
+    pushed = false;
+    $$('.win.current').forEach(w => w.classList.remove('current'));
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    if (toProjects) $('#projects').scrollIntoView();
+    requestAnimationFrame(() => drawThreads(false));
+  }
+  function route() {
+    const m = location.hash.match(/^#project\/(\w+)$/);
+    const id = m && pages.includes(m[1]) ? m[1] : null;
+    if (!id) {
+      if (root.classList.contains('page-view')) leavePage(true);
+      return;
+    }
+    if (!scrolling()) { open(id, true); return; }
+    $$('.win.current').forEach(w => w.classList.remove('current'));
+    document.getElementById(id).classList.add('current');
+    root.classList.add('page-view');
+    scrollTo(0, 0);
+  }
+  addEventListener('hashchange', route);
+  document.addEventListener('click', e => {
+    if (!e.target.closest('[data-back]')) return;
+    if (pushed) history.back(); else leavePage(true);
+  });
+
   /* ---------- start: welcome window open ---------- */
 
   open('welcome', true);
+  route();
   phone.addEventListener('change', () => $$('.win').forEach(w => { delete w.dataset.placed; w.removeAttribute('style'); if (!w.hidden) place(w); }));
 }

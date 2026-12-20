@@ -12,7 +12,7 @@
   --edge: #161616;
   --rule: #161616;
   --shadow: #161616;
-  --bar: #161616;
+  --bar: #0a246a;
   --bar-text: #fbf8ef;
   --bar-dim: #5c5a55;
   --card: var(--card);
@@ -37,7 +37,7 @@ html[data-theme='dark'] {
   --edge: #050505;
   --rule: #4a4740;
   --shadow: #050505;
-  --bar: #0b0b0a;
+  --bar: #10306e;
   --bar-text: #ece6d6;
   --bar-dim: #3b3934;
   --card: #2a2925;

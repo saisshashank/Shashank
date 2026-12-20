@@ -549,3 +549,4 @@ body { font: 15px/1.7 var(--mono); }
 @media (max-width: 720px) { .note-page { padding-left: 18px; padding-right: 18px; } .note-page p:not(.label) { font-size: 14px; } }
 .note-page { box-sizing: border-box; max-width: 680px; margin: 0 auto; }
 .note-page p:not(.label) { max-width: none; }
+.note-page b { color: var(--ink); font-weight: 600; }

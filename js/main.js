@@ -218,7 +218,9 @@
   $$('.folder').forEach(folder => {
     const items = $$('.items .icon', folder), pv = $('.preview', folder);
     if (!pv) return;
+    const go = $('.pv-go', pv), goText = go ? go.textContent : '';
     const preview = btn => {
+      if (go) { const t = btn.dataset.go ?? goText; go.textContent = t; go.hidden = !t; }
       items.forEach(b => b.classList.toggle('on', b === btn));
       $('.pv-kind', pv).textContent = btn.dataset.kind;
       $('.pv-title', pv).textContent = $('span', btn).textContent;

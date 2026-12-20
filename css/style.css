@@ -527,3 +527,5 @@ body { font: 15px/1.7 var(--mono); }
 @media (prefers-reduced-motion: reduce) { .wip .f1, .wip .f2, .wip-label .dots::after { animation: none; } }
 .reach { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .facts > div:first-child { grid-column: 1 / -1; }
+.facts .dash span { display: block; padding-left: 2ch; text-indent: -2ch; }
+.facts .dash span::before { content: '- '; }

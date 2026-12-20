@@ -414,7 +414,14 @@ figcaption { font: 12px var(--mono); color: var(--muted); margin-top: 6px; }
 .shots.photos img { aspect-ratio: 3 / 4; object-position: center; }
 .hero.narrow { max-width: 520px; }
 
-/* playground: a stray folder in the bottom-left corner, away from the main stack */
-.icons.corner { top: auto; right: auto; bottom: 0; left: 0; }
-@media (max-width: 720px) { .icons.corner { display: none; } }
+/* desktop icons: one column on the right; on short screens they wrap into a second column to the left */
+html:not(.scroll-view) .icons {
+  height: calc(100vh - 40px); box-sizing: border-box;
+  grid-auto-flow: column; grid-template-rows: repeat(auto-fill, 97px); align-content: start;
+  direction: rtl; pointer-events: none;
+}
+html:not(.scroll-view) .icons li { direction: ltr; pointer-events: auto; }
+@media (max-width: 720px) {
+  html:not(.scroll-view) .icons { height: auto; grid-auto-flow: row; grid-template-rows: none; direction: ltr; }
+}
 a.btn { display: inline-block; text-decoration: none; margin-top: 8px; }

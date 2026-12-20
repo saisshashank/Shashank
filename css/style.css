@@ -408,3 +408,8 @@ figcaption { font: 12px var(--mono); color: var(--muted); margin-top: 6px; }
 .reach a:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--shadow); }
 .reach svg { display: block; }
 .reach span { font: 500 14px var(--mono); }
+
+/* photo rows (re:drip safari): portrait photos, not phone screens */
+.shots.two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 520px; }
+.shots.photos img { aspect-ratio: 3 / 4; object-position: center; }
+.hero.narrow { max-width: 520px; }

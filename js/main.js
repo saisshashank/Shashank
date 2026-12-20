@@ -81,7 +81,6 @@
         const y = Math.min(Math.max(m.clientY - sy, 0), r.height - 34);
         win.style.left = x + 'px';
         win.style.top = y + 'px';
-        if (win.id === 'skills') drawThreads(false);
       };
       const up = () => {
         win.classList.remove('dragging');
@@ -101,75 +100,75 @@
   tick();
   setInterval(tick, 15000);
 
-  /* ---------- skills threads (draft links, to confirm together) ---------- */
+  /* ---------- skills terminal (draft links, to confirm together) ---------- */
 
-  const proof = [
-    { id: 'redrip', name: 're:drip', kind: 'Project' },
-    { id: 'swiftly', name: 'Swiftly', kind: 'Project' },
-    { id: 'prc', name: 'PRC Recruitment', kind: 'Experience' },
-    { id: 'intro', name: 'Introlligent', kind: 'Experience' },
-    { id: 'pres', name: 'Media Club president', kind: 'Leadership' },
-    { id: 'claude', name: 'Claude Builders Club', kind: 'Leadership' },
-    { id: 'msc', name: 'MSc Digital Business, UCC', kind: 'Education' },
-    { id: 'bsc', name: 'BSc Visual Communication', kind: 'Education' }
-  ];
+  const proof = {
+    redrip: { name: 're:drip', kind: 'project', open: 'redrip' },
+    swiftly: { name: 'Swiftly', kind: 'project', open: 'swiftly' },
+    agentos: { name: 'Agent OS', kind: 'project', open: 'agentos' },
+    prc: { name: 'PRC Recruitment', kind: 'experience', open: 'prc' },
+    intro: { name: 'Introlligent', kind: 'experience', open: 'introlligent' },
+    pres: { name: 'Media Club president', kind: 'leadership', open: 'president' },
+    claude: { name: 'Claude Builders Club', kind: 'leadership', open: 'claudegroup' },
+    msc: { name: 'MSc Digital Business, UCC', kind: 'education', open: 'about' },
+    bsc: { name: 'BSc Visual Communication', kind: 'education', open: 'about' }
+  };
   const skills = [
-    { name: 'AI Fluency', links: ['claude', 'msc', 'swiftly'] },
+    { name: 'AI Fluency', links: ['claude', 'agentos', 'swiftly', 'msc'] },
     { name: 'Business Strategy', links: ['redrip', 'msc', 'intro'] },
     { name: 'Communication', links: ['pres', 'prc', 'bsc'] },
     { name: 'Design Thinking', links: ['redrip', 'swiftly', 'bsc'] },
     { name: 'Business Operations', links: ['prc', 'intro', 'pres'] }
   ];
 
-  const words = $('#words'), list = $('#proof'), svg = $('#threads'), body = $('#skills-body');
-  words.innerHTML = skills.map((s, i) => `<button class="word" data-i="${i}" aria-describedby="proof">${s.name}</button>`).join('');
-  list.innerHTML = proof.map(p => `<li data-id="${p.id}"><small>${p.kind}</small>${p.name}</li>`).join('');
-  let active = 0; // show one skill's threads on open, so the idea is visible at once
+  const words = $('#words'), out = $('#term-out'), body = $('#skills-body');
+  words.innerHTML = skills.map((s, i) => `<button class="word" data-i="${i}">${s.name}</button>`).join('');
+  let run = 0, active = null;
+  const wait = ms => new Promise(r => setTimeout(r, still.matches ? 0 : ms));
+  const line = (html, cls = '') => {
+    const p = document.createElement('p');
+    p.className = 'tl ' + cls;
+    p.innerHTML = html;
+    out.appendChild(p);
+    return p;
+  };
 
-  function drawThreads(animate = true) {
-    svg.innerHTML = '';
-    $$('.word', words).forEach(w => w.classList.toggle('on', +w.dataset.i === active));
-    $$('li', list).forEach(li => li.classList.toggle('on', active !== null && skills[active].links.includes(li.dataset.id)));
-    if (active === null || (body.closest('.win').hidden && !scrolling())) return;
-    const b = body.getBoundingClientRect();
-    const from = $(`.word[data-i="${active}"]`, words).getBoundingClientRect();
-    const narrow = b.width < 560;
-    skills[active].links.forEach(id => {
-      const to = $(`li[data-id="${id}"]`, list).getBoundingClientRect();
-      let d;
-      if (narrow) {
-        const x1 = from.left - b.left + 10, y1 = from.bottom - b.top + body.scrollTop;
-        const x2 = to.left - b.left + 6, y2 = to.top - b.top + to.height / 2 + body.scrollTop;
-        d = `M${x1},${y1} C${x1 - 30},${(y1 + y2) / 2} ${x2 - 40},${y2} ${x2},${y2}`;
-      } else {
-        const x1 = from.right - b.left + 6, y1 = from.top - b.top + from.height / 2 + body.scrollTop;
-        const x2 = to.left - b.left - 4, y2 = to.top - b.top + to.height / 2 + body.scrollTop;
-        const mx = (x1 + x2) / 2;
-        d = `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`;
-      }
-      const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-      p.setAttribute('d', d);
-      svg.appendChild(p);
-      if (animate === true && !still.matches) {
-        const len = p.getTotalLength();
-        p.animate([{ strokeDashoffset: len, opacity: 0.2 }, { strokeDashoffset: 0, opacity: 1 }], { duration: 450, easing: 'ease-out' });
-      }
-    });
+  async function where(i) {
+    if (i === active) return;
+    active = i;
+    const me = ++run, s = skills[i];
+    $$('.word', words).forEach(w => w.classList.toggle('on', +w.dataset.i === i));
+    out.innerHTML = '';
+    const cmd = line('<span class="ps">shashank@os:~$</span> <span class="cmd"></span><span class="caret"></span>');
+    const typed = `where "${s.name}"`, c = $('.cmd', cmd);
+    for (let k = 1; k <= typed.length; k++) {
+      if (me !== run) return;
+      c.textContent = typed.slice(0, k);
+      await wait(22);
+    }
+    $('.caret', cmd).remove();
+    await wait(160);
+    if (me !== run) return;
+    line(`searching ${s.links.length} places...`, 'dim');
+    for (let k = 0; k < s.links.length; k++) {
+      await wait(140);
+      if (me !== run) return;
+      const p = proof[s.links[k]], last = k === s.links.length - 1;
+      line(`${last ? '└─' : '├─'} <button class="hit" data-open="${p.open}">${p.name}</button> <span class="dim">${p.kind}</span>`);
+    }
+    await wait(120);
+    if (me !== run) return;
+    line('<span class="ps">shashank@os:~$</span> <span class="caret"></span>');
   }
 
   const pick = e => {
     const w = e.target.closest('.word');
-    if (!w) return;
-    active = +w.dataset.i;
-    drawThreads();
+    if (w) where(+w.dataset.i);
   };
-  words.addEventListener('pointerover', pick);
-  words.addEventListener('focusin', pick);
   words.addEventListener('click', pick);
-  body.addEventListener('scroll', () => drawThreads(false));
-  $('#skills').addEventListener('animationend', e => { if (e.target.id === 'skills') drawThreads(false); });
-  list.addEventListener('transitionend', () => drawThreads(false));
-  new ResizeObserver(() => drawThreads(false)).observe(body);
+  words.addEventListener('focusin', pick);
+  words.addEventListener('pointerover', e => { if (e.pointerType === 'mouse') pick(e); });
+  const drawThreads = () => { if (active === null) where(0); };
 
   /* ---------- menubar: dark mode + desktop/scroll switch ---------- */
 

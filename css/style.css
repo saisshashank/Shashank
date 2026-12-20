@@ -445,3 +445,27 @@ button, a, [data-open], summary, label { cursor: url(../assets/cursor-hand.png) 
 .facts, .status { border-top: 0; padding-top: 14px; background-image: var(--dots); background-position: 0 0; }
 .status { padding-top: 8px; background-color: var(--paper); }
 .notebook h3 { border-bottom: 0; padding-bottom: 8px; background-image: var(--dots); background-position: 0 100%; }
+
+/* skills as a terminal */
+.skills.term {
+  display: block; background: #121212; color: #e9e4d6;
+  font: 22px/1.25 var(--serif); padding: 18px 22px 20px; min-height: 340px;
+}
+.term .tl { margin: 0 0 4px; white-space: pre-wrap; }
+.term .dim { color: #8d877a; }
+.term .ps { color: var(--yellow); }
+.term .words { flex-direction: row; flex-wrap: wrap; gap: 8px 10px; padding: 10px 0 16px; margin-bottom: 10px; }
+.term .word {
+  animation: none; margin: 0 !important; padding: 2px 8px;
+  font: 22px/1.1 var(--serif); color: #e9e4d6; border: 2px solid #e9e4d6;
+}
+.term .word::before { content: '> '; color: #8d877a; }
+.term .word:hover, .term .word.on { background: var(--yellow); color: #161616; border-color: var(--yellow); }
+.term .word.on::before, .term .word:hover::before { color: #161616; }
+.term .hit { background: none; border: 0; padding: 0; font: inherit; color: #e9e4d6; text-decoration: underline; text-decoration-color: #8d877a; text-underline-offset: 3px; }
+.term .hit:hover, .term .hit:focus-visible { background: var(--yellow); color: #161616; text-decoration: none; }
+.term .caret { display: inline-block; width: 0.55em; height: 0.95em; vertical-align: -0.1em; background: #e9e4d6; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .term .caret { animation: none; } }
+.term .draft { margin-top: 16px !important; color: #8d877a; font: 13px var(--mono); }
+.term .term-out { min-height: 150px; }

@@ -134,7 +134,7 @@
     ] },
     { dir: 'people', skills: [
       ['Workshops & teaching AI', ['claude']],
-      ['Leading teams & events', ['media']],
+      ['Leading teams & events', ['media', 'swiftly']],
       ['Storytelling & pitching', ['bsc', 'swiftly']]
     ] }
   ];

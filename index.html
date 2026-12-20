@@ -30,6 +30,7 @@
     <button data-open="about">About</button>
     <button data-open="experience">Experience</button>
     <button data-open="projects">Projects</button>
+    <button data-open="notes">Notes</button>
     <button data-open="skills">Skills</button>
     <button data-open="contact">Contact</button>
   </nav>
@@ -48,6 +49,7 @@
   <ul class="icons" aria-label="Desktop">
     <li><button class="icon" data-open="experience"><img src="assets/folder.svg" alt=""><span>Experience</span></button></li>
     <li><button class="icon" data-open="projects"><img src="assets/folder.svg" alt=""><span>Projects</span></button></li>
+    <li><button class="icon" data-open="notes"><img src="assets/folder.svg" alt=""><span>Notes</span></button></li>
     <li><button class="icon" data-open="skills"><img src="assets/folder.svg" alt=""><span>Skills</span></button></li>
     <li><button class="icon" data-open="about"><img src="assets/folder.svg" alt=""><span>About</span></button></li>
     <li><button class="icon" data-open="contact"><img src="assets/folder.svg" alt=""><span>Contact</span></button></li>
@@ -414,6 +416,54 @@
   </section>
 
   <!-- SKILLS -->
+  <section class="win" id="notes" data-x="48" data-y="20" data-w="560" hidden aria-labelledby="notes-t">
+    <div class="bar"><span id="notes-t">Notes</span><button class="close" aria-label="Close notes">×</button></div>
+    <div class="body folder">
+      <div class="items">
+        <button class="icon dark" data-open="note-ai" data-kind="Note · draft" data-desc="How I work with AI day to day, and what using it efficiently means to me."><img src="assets/notepad.svg" alt=""><span>How I use AI.txt</span></button>
+        <button class="icon dark" data-open="note-creativity" data-kind="Note · draft" data-desc="How my design and business skills weave together."><img src="assets/notepad.svg" alt=""><span>Creativity to strategy.txt</span></button>
+        <button class="icon dark" data-open="note-automate" data-kind="Note · draft" data-desc="Where AI belongs in a business process, and where a person should still decide."><img src="assets/notepad.svg" alt=""><span>Automate the boring.txt</span></button>
+      </div>
+      <aside class="preview" aria-live="polite">
+        <p class="label pv-kind"></p>
+        <p class="pv-title"></p>
+        <p class="pv-desc"></p>
+        <p class="pv-go">Click the note to open it</p>
+      </aside>
+      <p class="status">3 items</p>
+    </div>
+  </section>
+
+  <section class="win subpage" id="note-ai" data-parent="notes" data-x="30" data-y="10" data-w="620" hidden aria-labelledby="note-ai-t">
+    <div class="bar"><span id="note-ai-t">How I use AI.txt</span><button class="close" aria-label="Close note">×</button></div>
+    <div class="body notebook note-page">
+      <button class="btn small back" data-back>← All notes</button>
+      <p class="label">Note · 2026</p>
+      <h2>How I use AI efficiently</h2>
+      <p class="draft">Draft: shashank is writing this one.</p>
+    </div>
+  </section>
+
+  <section class="win subpage" id="note-creativity" data-parent="notes" data-x="34" data-y="12" data-w="620" hidden aria-labelledby="note-creativity-t">
+    <div class="bar"><span id="note-creativity-t">Creativity to strategy.txt</span><button class="close" aria-label="Close note">×</button></div>
+    <div class="body notebook note-page">
+      <button class="btn small back" data-back>← All notes</button>
+      <p class="label">Note · 2026</p>
+      <h2>From creativity to strategy</h2>
+      <p class="draft">Draft: shashank is writing this one.</p>
+    </div>
+  </section>
+
+  <section class="win subpage" id="note-automate" data-parent="notes" data-x="38" data-y="14" data-w="620" hidden aria-labelledby="note-automate-t">
+    <div class="bar"><span id="note-automate-t">Automate the boring.txt</span><button class="close" aria-label="Close note">×</button></div>
+    <div class="body notebook note-page">
+      <button class="btn small back" data-back>← All notes</button>
+      <p class="label">Note · 2026</p>
+      <h2>Automate the boring, keep the judgement</h2>
+      <p class="draft">Draft: shashank is writing this one.</p>
+    </div>
+  </section>
+
   <section class="win" id="skills" data-x="16" data-y="16" data-w="780" hidden aria-labelledby="skills-t">
     <div class="bar"><span id="skills-t">Skills</span><button class="close" aria-label="Close skills">×</button></div>
     <div class="body skills" id="skills-body">

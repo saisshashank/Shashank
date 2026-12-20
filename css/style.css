@@ -435,3 +435,13 @@ button, a, [data-open], summary, label { cursor: url(../assets/cursor-hand.png) 
 .win.dragging .bar, .win.dragging, html.dragging * { cursor: url(../assets/cursor-grab.png) 16 16, grabbing; }
 .scroll-view .bar { cursor: url(../assets/cursor-arrow.png) 0 0, default; }
 @media (max-width: 720px) { .bar { cursor: url(../assets/cursor-arrow.png) 0 0, default; } }
+
+/* dividers drawn as pixel dots instead of solid lines (window frames stay solid) */
+.facts, .status, .notebook h3 {
+  --dots: linear-gradient(90deg, var(--rule) 50%, transparent 0);
+  border-top-color: transparent; border-bottom-color: transparent;
+  background-repeat: repeat-x; background-size: 4px 2px;
+}
+.facts, .status { border-top: 0; padding-top: 14px; background-image: var(--dots); background-position: 0 0; }
+.status { padding-top: 8px; background-color: var(--paper); }
+.notebook h3 { border-bottom: 0; padding-bottom: 8px; background-image: var(--dots); background-position: 0 100%; }

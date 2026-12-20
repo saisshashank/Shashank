@@ -525,3 +525,4 @@ body { font: 15px/1.7 var(--mono); }
 .wip-label .dots::after { content: ''; animation: dots 1.8s steps(1) infinite; }
 @keyframes dots { 25% { content: '.'; } 50% { content: '..'; } 75% { content: '...'; } }
 @media (prefers-reduced-motion: reduce) { .wip .f1, .wip .f2, .wip-label .dots::after { animation: none; } }
+.reach { grid-template-columns: repeat(2, minmax(0, 1fr)); }

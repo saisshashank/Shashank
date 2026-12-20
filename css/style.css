@@ -512,3 +512,16 @@ body { font: 15px/1.7 var(--mono); }
 @keyframes load { from { width: 0; } to { width: 100%; } }
 @media (prefers-reduced-motion: reduce) { .soon .loadbar span { animation: none; width: 40%; } }
 .win:not(.subpage) .soon .back, html:not(.page-view) #internet .back { display: none; }
+
+/* 8-bit work-in-progress animation (two frames, hammering) */
+.wip-box { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 16px 0 4px; padding: 14px 10px 10px; background: #121212; border: 2px solid var(--edge); }
+.wip { display: block; image-rendering: pixelated; }
+.wip .f2 { visibility: hidden; }
+.wip .f1 { animation: f1 0.6s steps(1) infinite; }
+.wip .f2 { animation: f2 0.6s steps(1) infinite; }
+@keyframes f1 { 50% { visibility: hidden; } }
+@keyframes f2 { 50% { visibility: visible; } }
+.wip-label { margin: 0; font: 13px/1 'Share Tech Mono', var(--mono); letter-spacing: 0.12em; color: #4dff7a; }
+.wip-label .dots::after { content: ''; animation: dots 1.8s steps(1) infinite; }
+@keyframes dots { 25% { content: '.'; } 50% { content: '..'; } 75% { content: '...'; } }
+@media (prefers-reduced-motion: reduce) { .wip .f1, .wip .f2, .wip-label .dots::after { animation: none; } }

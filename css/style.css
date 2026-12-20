@@ -485,3 +485,8 @@ button, a, [data-open], summary, label { cursor: url(../assets/cursor-hand.png) 
 .term .word:hover .num, .term .word.on .num { color: #121212; }
 .term .word:hover, .term .word.on { border: 0; }
 .term .tl.dim { margin-bottom: 12px; }
+
+/* terminal font: thinner and smaller than the body's VT323 */
+.skills.term { --term: 'Share Tech Mono', ui-monospace, monospace; font: 16px/1.55 var(--term); }
+.term .word { font: 16px/1.55 var(--term); }
+.term .hit { font: inherit; }

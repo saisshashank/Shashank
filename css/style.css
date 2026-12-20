@@ -413,3 +413,8 @@ figcaption { font: 12px var(--mono); color: var(--muted); margin-top: 6px; }
 .shots.two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 520px; }
 .shots.photos img { aspect-ratio: 3 / 4; object-position: center; }
 .hero.narrow { max-width: 520px; }
+
+/* playground: a stray folder in the bottom-left corner, away from the main stack */
+.icons.corner { top: auto; right: auto; bottom: 0; left: 0; }
+@media (max-width: 720px) { .icons.corner { display: none; } }
+a.btn { display: inline-block; text-decoration: none; margin-top: 8px; }

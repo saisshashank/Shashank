@@ -500,3 +500,15 @@ body { font: 15px/1.7 var(--mono); }
 .facts dd, .credits dd { font-size: 15px; line-height: 1.5; }
 .proof li { font-size: 15px; }
 .notebook p, .notebook li { max-width: 66ch; }
+
+/* "coming soon" pop-up with a retro loading bar */
+.soon h2 { margin: 4px 0 8px; }
+.soon .loadbar { height: 18px; margin: 16px 0 4px; padding: 2px; border: 2px solid var(--edge); background: var(--paper); }
+.soon .loadbar span {
+  display: block; height: 100%; width: 100%;
+  background: repeating-linear-gradient(90deg, var(--bar) 0 10px, transparent 10px 13px);
+  animation: load 3s steps(14) infinite;
+}
+@keyframes load { from { width: 0; } to { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .soon .loadbar span { animation: none; width: 40%; } }
+.win:not(.subpage) .soon .back, html:not(.page-view) #internet .back { display: none; }

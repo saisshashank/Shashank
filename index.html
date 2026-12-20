@@ -493,6 +493,7 @@
     <div class="body folder">
       <div class="items">
         <a class="icon dark" href="https://echospark.vercel.app" target="_blank" rel="noopener" data-kind="Game · 2026" data-desc="A game where you find the sparks that light up each room, and find your way out of the temple."><img src="assets/spark.svg" alt=""><span>Echo Spark</span></a>
+        <button class="icon dark" data-open="internet" data-kind="Browser · soon" data-desc="Something new is on the way."><img src="assets/globe.svg" alt=""><span>Internet</span></button>
       </div>
       <aside class="preview" aria-live="polite">
         <p class="label pv-kind"></p>
@@ -500,10 +501,21 @@
         <p class="pv-desc"></p>
         <p class="pv-go">Click to play (opens in a new tab)</p>
       </aside>
-      <p class="status">1 item</p>
+      <p class="status">2 items</p>
     </div>
   </section>
 
+
+  <section class="win subpage" id="internet" data-parent="playground" data-x="30" data-y="28" data-w="380" hidden aria-labelledby="internet-t">
+    <div class="bar"><span id="internet-t">Internet</span><button class="close" aria-label="Close Internet">×</button></div>
+    <div class="body soon">
+      <button class="btn small back" data-back>← Playground</button>
+      <p class="label">Connecting…</p>
+      <h2>Coming soon</h2>
+      <p>Something new is being built here. Check back later.</p>
+      <div class="loadbar" aria-hidden="true"><span></span></div>
+    </div>
+  </section>
 </main>
 
 <script src="js/main.js"></script>

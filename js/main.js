@@ -173,6 +173,7 @@
     if (n >= 1 && n <= skills.length && !e.metaKey && !e.ctrlKey && !e.altKey) where(n - 1);
   });
   const drawThreads = () => { if (active === null) where(0); };
+  if (scrolling()) where(0); // scroll view shows the terminal at once, so run the first search
 
   /* ---------- menubar: dark mode + desktop/scroll switch ---------- */
 
@@ -241,7 +242,7 @@
     requestAnimationFrame(() => drawThreads(false));
   }
   function route() {
-    const m = location.hash.match(/^#project\/(\w+)$/);
+    const m = location.hash.match(/^#project\/([\w-]+)$/);
     const id = m && pages.includes(m[1]) ? m[1] : null;
     if (!id) {
       if (root.classList.contains('page-view')) leavePage(true);

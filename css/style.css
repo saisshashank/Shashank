@@ -529,3 +529,6 @@ body { font: 15px/1.7 var(--mono); }
 .facts > div:first-child { grid-column: 1 / -1; }
 .facts .dash span { display: block; padding-left: 2ch; text-indent: -2ch; }
 .facts .dash span::before { content: '- '; }
+/* fixed preview height in scroll view, so the page height never changes on hover (stops a jump-loop near the bottom) */
+.scroll-view .folder .preview { min-height: 230px; box-sizing: border-box; }
+@media (max-width: 720px) { .scroll-view .folder .preview { min-height: 0; } }

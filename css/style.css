@@ -425,3 +425,4 @@ html:not(.scroll-view) .icons li { direction: ltr; pointer-events: auto; }
   html:not(.scroll-view) .icons { height: auto; grid-auto-flow: row; grid-template-rows: none; direction: ltr; }
 }
 a.btn { display: inline-block; text-decoration: none; margin-top: 8px; }
+a.icon { text-decoration: none; color: inherit; }

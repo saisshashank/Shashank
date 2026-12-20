@@ -526,3 +526,4 @@ body { font: 15px/1.7 var(--mono); }
 @keyframes dots { 25% { content: '.'; } 50% { content: '..'; } 75% { content: '...'; } }
 @media (prefers-reduced-motion: reduce) { .wip .f1, .wip .f2, .wip-label .dots::after { animation: none; } }
 .reach { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.facts > div:first-child { grid-column: 1 / -1; }

@@ -490,3 +490,13 @@ button, a, [data-open], summary, label { cursor: url(../assets/cursor-hand.png) 
 .skills.term { --term: 'Share Tech Mono', ui-monospace, monospace; font: 16px/1.55 var(--term); }
 .term .word { font: 16px/1.55 var(--term); }
 .term .hit { font: inherit; }
+
+/* close button: red on hover, like a real "close" */
+.close:hover, .close:focus-visible { background: #d9442b !important; color: #fff !important; }
+
+/* body text back in IBM Plex Mono regular: lighter than the headings, roomier for long text */
+body { font: 15px/1.7 var(--mono); }
+.hello p:last-child { font-size: 15px; line-height: 1.7; }
+.facts dd, .credits dd { font-size: 15px; line-height: 1.5; }
+.proof li { font-size: 15px; }
+.notebook p, .notebook li { max-width: 66ch; }

@@ -49,14 +49,23 @@
   }
 
   function close(win) {
+    const hadFocus = win.contains(document.activeElement);
     win.hidden = true;
     const top = $$('.win:not([hidden])').sort((a, b) => b.style.zIndex - a.style.zIndex)[0];
     if (top) front(top);
+    if (!hadFocus) return;
+    // hand keyboard focus back to whatever opened the window, else the next window, else the desktop icons
+    const back = win._from && win._from.offsetParent ? win._from : top ? $('.close', top) : $('.icons .icon');
+    if (back) back.focus({ preventScroll: true });
   }
 
   document.addEventListener('click', e => {
     const opener = e.target.closest('[data-open]');
-    if (opener) { open(opener.dataset.open); return; }
+    if (opener) {
+      const w = document.getElementById(opener.dataset.open);
+      if (w && !w.contains(opener)) w._from = opener;
+      open(opener.dataset.open); return;
+    }
     const x = e.target.closest('.close');
     if (x) close(x.closest('.win'));
   });
@@ -153,7 +162,7 @@
   const link = id => {
     const p = places[id];
     if (p.open) return `<button class="hit" data-open="${p.open}">${p.name}</button>`;
-    if (p.href) return `<a class="hit" href="${p.href}" target="_blank" rel="noopener">${p.name}</a>`;
+    if (p.href) return `<a class="hit" href="${p.href}" target="_blank" rel="noopener">${p.name}<span class="sr"> (opens in new tab)</span></a>`;
     return `<span class="dim">${p.name}</span>`;
   };
 
@@ -161,7 +170,7 @@
     if (i === active) return;
     active = i;
     const me = ++run, g = groups[i];
-    $$('.word', words).forEach(w => w.classList.toggle('on', +w.dataset.i === i));
+    $$('.word', words).forEach(w => { const on = +w.dataset.i === i; w.classList.toggle('on', on); w.setAttribute('aria-pressed', on); });
     out.innerHTML = '';
     const cmd = line('<span class="ps">shashank@os:~$</span> <span class="cmd"></span><span class="caret"></span>');
     const typed = `cd skills/${g.dir} && ls`, c = $('.cmd', cmd);
@@ -253,11 +262,14 @@
   });
 
   let pushed = false;
+  const baseTitle = document.title;
   function leavePage(toParent) {
     const cur = $('.win.current');
     root.classList.remove('page-view');
     pushed = false;
     $$('.win.current').forEach(w => w.classList.remove('current'));
+    $$('[data-was-h2]').forEach(h => { h.removeAttribute('aria-level'); h.removeAttribute('data-was-h2'); });
+    document.title = baseTitle;
     if (location.hash) history.replaceState(null, '', location.pathname + location.search);
     if (toParent && cur) document.getElementById(cur.dataset.parent).scrollIntoView();
     requestAnimationFrame(() => drawThreads(false));
@@ -271,8 +283,15 @@
     }
     if (!scrolling()) { open(id, true); return; }
     $$('.win.current').forEach(w => w.classList.remove('current'));
-    document.getElementById(id).classList.add('current');
+    const pg = document.getElementById(id);
+    pg.classList.add('current');
     root.classList.add('page-view');
+    const h = $('h2', pg);
+    if (h) {
+      // standalone page: its title is the page's top heading, so lift every heading in it one level
+      $$('h2, h3, h4', pg).forEach(x => { x.setAttribute('aria-level', x.tagName[1] - 1); x.dataset.wasH2 = ''; });
+      document.title = h.textContent.split(': ')[0].trim() + ' · ' + baseTitle;
+    }
     scrollTo(0, 0);
   }
   addEventListener('hashchange', route);

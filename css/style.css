@@ -569,3 +569,7 @@ body { font: 15px/1.7 var(--mono); }
 }
 .portal.closing { animation: portal-out 0.45s steps(5) forwards; }
 @keyframes portal-out { to { opacity: 0; } }
+
+/* accessibility: focus ring with 3:1 contrast on cream windows and menubar; yellow stays on the blue desktop and dark terminal */
+.menubar :focus-visible, .win :focus-visible { outline-color: var(--ink); }
+.icons :focus-visible, .term :focus-visible { outline-color: var(--yellow); }

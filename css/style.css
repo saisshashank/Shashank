@@ -540,3 +540,12 @@ body { font: 15px/1.7 var(--mono); }
   .welcome .hello h1 { grid-column: 2; margin: 0; }
   .welcome .hello p:last-child { grid-column: 1 / -1; }
 }
+
+/* notes: calmer reading — smaller text, shorter lines, more air between paragraphs */
+.note-page { padding-left: 40px; padding-right: 40px; }
+.note-page h2 { margin-bottom: 22px; }
+.note-page p:not(.label) { font-size: 14px; line-height: 1.85; max-width: 58ch; margin: 0 0 22px; color: var(--soft); }
+.note-page p:not(.label):first-of-type { color: var(--ink); }
+@media (max-width: 720px) { .note-page { padding-left: 18px; padding-right: 18px; } .note-page p:not(.label) { font-size: 14px; } }
+.note-page { box-sizing: border-box; max-width: 680px; margin: 0 auto; }
+.note-page p:not(.label) { max-width: none; }

@@ -216,7 +216,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .word:nth-child(2n) { margin-left: 48px; animation-duration: 9s; }
 .word:nth-child(3n) { margin-left: 18px; animation-duration: 8s; }
-.word.on { background: var(--yellow); font-style: italic; }
+.word.on { background: var(--yellow); color: #161616; }
 @keyframes drift { from { transform: translate(0, 0); } to { transform: translate(10px, -6px); } }
 .proof { position: relative; z-index: 2; list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; align-content: start; }
 .proof li { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 6px 12px; font-size: 20px; line-height: 1.2; background: var(--card); border: 2px solid var(--edge); transition: background 0.15s, transform 0.15s; }

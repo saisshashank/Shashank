@@ -550,3 +550,11 @@ body { font: 15px/1.7 var(--mono); }
 .note-page { box-sizing: border-box; max-width: 680px; margin: 0 auto; }
 .note-page p:not(.label) { max-width: none; }
 .note-page b { color: var(--ink); font-weight: 600; }
+/* skills terminal: group folders side by side like `ls`, skills + where they were used */
+.term .words { flex-direction: row; flex-wrap: wrap; gap: 2px 3ch; }
+.term .tl.skill { margin: 10px 0 0; }
+.term .tl.skill .sk { color: #e9e4d6; }
+.term .tl.skill::before { content: '▸ '; color: var(--g); }
+.term .tl.where { margin: 0 0 2px; color: #8d877a; }
+.term a.hit { text-decoration: underline; text-decoration-color: #8d877a; text-underline-offset: 3px; }
+.term .term-out { min-height: 250px; }

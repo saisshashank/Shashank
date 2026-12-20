@@ -100,29 +100,47 @@
   tick();
   setInterval(tick, 15000);
 
-  /* ---------- skills terminal (draft links, to confirm together) ---------- */
+  /* ---------- skills terminal: groups are folders, each skill shows where it was used ---------- */
 
-  const proof = {
-    redrip: { name: 're:drip', kind: 'project', open: 'redrip' },
-    swiftly: { name: 'Swiftly', kind: 'project', open: 'swiftly' },
-    agentos: { name: 'Agent OS', kind: 'project', open: 'agentos' },
-    prc: { name: 'PRC Recruitment', kind: 'experience', open: 'prc' },
-    intro: { name: 'Introlligent', kind: 'experience', open: 'introlligent' },
-    pres: { name: 'Media Club president', kind: 'leadership', open: 'president' },
-    claude: { name: 'Claude Builders Club', kind: 'leadership', open: 'claudegroup' },
-    msc: { name: 'MSc Digital Business, UCC', kind: 'education', open: 'about' },
-    bsc: { name: 'BSc Visual Communication', kind: 'education', open: 'about' }
+  const places = {
+    swiftly: { name: 'Swiftly', open: 'swiftly' },
+    intro: { name: 'Introlligent', open: 'introlligent' },
+    orbit: { name: 'Orbit', open: 'orbit' },
+    sing: { name: 'Singularity', open: 'singularity' },
+    redrip: { name: 're:drip', open: 'redrip' },
+    prc: { name: 'PRC', open: 'prc' },
+    agentos: { name: 'Agent OS', open: 'agentos' },
+    claude: { name: 'Claude Builders Club', open: 'claudegroup' },
+    media: { name: 'Media Club', open: 'president' },
+    bsc: { name: 'BSc Visual Communication', open: 'about' },
+    echo: { name: 'Echo Spark', href: 'https://echospark.vercel.app' },
+    cert: { name: 'Anthropic AI Fluency certificate' }
   };
-  const skills = [
-    { name: 'AI Fluency', links: ['claude', 'agentos', 'swiftly', 'msc'] },
-    { name: 'Business Strategy', links: ['redrip', 'msc', 'intro'] },
-    { name: 'Communication', links: ['pres', 'prc', 'bsc'] },
-    { name: 'Design Thinking', links: ['redrip', 'swiftly', 'bsc'] },
-    { name: 'Business Operations', links: ['prc', 'intro', 'pres'] }
+  const groups = [
+    { dir: 'research', skills: [
+      ['Market sizing & competitor mapping', ['swiftly', 'intro']],
+      ['Business cases & financial projections', ['swiftly', 'orbit', 'sing']],
+      ['Value Proposition & Lean Canvas', ['swiftly', 'redrip']]
+    ] },
+    { dir: 'operations', skills: [
+      ['RevOps & CRM pipeline setup', ['prc']],
+      ['Data validation & quality control', ['prc']],
+      ['Service blueprinting & process design', ['redrip', 'prc']]
+    ] },
+    { dir: 'ai', skills: [
+      ['AI agent workflows', ['prc', 'agentos']],
+      ['AI Fluency & prompt engineering', ['prc', 'claude', 'cert']],
+      ['AI-assisted app building (React, Python, Cursor, Vercel)', ['agentos', 'swiftly', 'echo']]
+    ] },
+    { dir: 'people', skills: [
+      ['Workshops & teaching AI', ['claude']],
+      ['Leading teams & events', ['media']],
+      ['Storytelling & pitching', ['bsc', 'swiftly']]
+    ] }
   ];
 
   const words = $('#words'), out = $('#term-out'), body = $('#skills-body');
-  words.innerHTML = skills.map((s, i) => `<button class="word" data-i="${i}"><span class="num">[${i + 1}]</span> ${s.name}</button>`).join('');
+  words.innerHTML = groups.map((g, i) => `<button class="word" data-i="${i}"><span class="num">[${i + 1}]</span> ${g.dir}/</button>`).join('');
   let run = 0, active = null;
   const wait = ms => new Promise(r => setTimeout(r, still.matches ? 0 : ms));
   const line = (html, cls = '') => {
@@ -132,33 +150,36 @@
     out.appendChild(p);
     return p;
   };
+  const link = id => {
+    const p = places[id];
+    if (p.open) return `<button class="hit" data-open="${p.open}">${p.name}</button>`;
+    if (p.href) return `<a class="hit" href="${p.href}" target="_blank" rel="noopener">${p.name}</a>`;
+    return `<span class="dim">${p.name}</span>`;
+  };
 
   async function where(i) {
     if (i === active) return;
     active = i;
-    const me = ++run, s = skills[i];
+    const me = ++run, g = groups[i];
     $$('.word', words).forEach(w => w.classList.toggle('on', +w.dataset.i === i));
     out.innerHTML = '';
     const cmd = line('<span class="ps">shashank@os:~$</span> <span class="cmd"></span><span class="caret"></span>');
-    const typed = `where "${s.name}"`, c = $('.cmd', cmd);
+    const typed = `cd skills/${g.dir} && ls`, c = $('.cmd', cmd);
     for (let k = 1; k <= typed.length; k++) {
       if (me !== run) return;
       c.textContent = typed.slice(0, k);
       await wait(22);
     }
     $('.caret', cmd).remove();
-    await wait(160);
-    if (me !== run) return;
-    line(`searching ${s.links.length} places...`, 'dim');
-    for (let k = 0; k < s.links.length; k++) {
-      await wait(140);
+    for (const [name, links] of g.skills) {
+      await wait(160);
       if (me !== run) return;
-      const p = proof[s.links[k]], last = k === s.links.length - 1;
-      line(`${last ? '└─' : '├─'} <button class="hit" data-open="${p.open}">${p.name}</button> <span class="dim">${p.kind}</span>`);
+      line(`<span class="sk">${name}</span>`, 'skill');
+      line(`  └─ ${links.map(link).join('<span class="dim"> · </span>')}`, 'where');
     }
     await wait(120);
     if (me !== run) return;
-    line('<span class="ps">shashank@os:~$</span> <span class="caret"></span>');
+    line(`<span class="ps">shashank@os:~/skills/${g.dir}$</span> <span class="caret"></span>`);
   }
 
   const pick = e => {
@@ -170,10 +191,10 @@
   words.addEventListener('pointerover', e => { if (e.pointerType === 'mouse') pick(e); });
   $('#skills').addEventListener('keydown', e => {
     const n = +e.key;
-    if (n >= 1 && n <= skills.length && !e.metaKey && !e.ctrlKey && !e.altKey) where(n - 1);
+    if (n >= 1 && n <= groups.length && !e.metaKey && !e.ctrlKey && !e.altKey) where(n - 1);
   });
   const drawThreads = () => { if (active === null) where(0); };
-  if (scrolling()) where(0); // scroll view shows the terminal at once, so run the first search
+  if (scrolling()) where(0); // scroll view shows the terminal at once, so run the first listing
 
   /* ---------- menubar: dark mode + desktop/scroll switch ---------- */
 

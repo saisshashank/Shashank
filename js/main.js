@@ -283,6 +283,31 @@
 
   /* ---------- start: welcome window open ---------- */
 
+  /* ---------- portal: drag on empty desktop to peek at another world ---------- */
+  desktop.addEventListener('pointerdown', e => {
+    if (e.target !== desktop || e.button !== 0 || e.pointerType !== 'mouse' || scrolling() || phone.matches) return;
+    e.preventDefault();
+    const r = desktop.getBoundingClientRect();
+    const x0 = e.clientX - r.left, y0 = e.clientY - r.top;
+    const box = document.createElement('div');
+    box.className = 'portal';
+    box.setAttribute('aria-hidden', 'true');
+    desktop.prepend(box);
+    const size = ev => {
+      const x = Math.max(0, Math.min(ev.clientX - r.left, r.width)), y = Math.max(0, Math.min(ev.clientY - r.top, r.height));
+      Object.assign(box.style, { left: Math.min(x, x0) + 'px', top: Math.min(y, y0) + 'px', width: Math.abs(x - x0) + 'px', height: Math.abs(y - y0) + 'px' });
+    };
+    size(e);
+    const move = ev => size(ev);
+    const up = () => {
+      removeEventListener('pointermove', move); removeEventListener('pointerup', up);
+      if (still.matches) return box.remove();
+      box.classList.add('closing');
+      setTimeout(() => box.remove(), 450);
+    };
+    addEventListener('pointermove', move); addEventListener('pointerup', up);
+  });
+
   open('welcome', true);
   route();
   phone.addEventListener('change', () => $$('.win').forEach(w => { delete w.dataset.placed; w.removeAttribute('style'); if (!w.hidden) place(w); }));

@@ -558,3 +558,14 @@ body { font: 15px/1.7 var(--mono); }
 .term .tl.where { margin: 0 0 2px; color: #8d877a; }
 .term a.hit { text-decoration: underline; text-decoration-color: #8d877a; text-underline-offset: 3px; }
 .term .term-out { min-height: 250px; }
+
+/* portal: drag-select on the desktop reveals a pixel landscape */
+.portal {
+  position: absolute; pointer-events: none;
+  background: #1b1440 url(../assets/portal.png) center / cover no-repeat fixed;
+  image-rendering: pixelated;
+  outline: 2px dashed #fff; outline-offset: -2px;
+  box-shadow: 4px 4px 0 var(--shadow);
+}
+.portal.closing { animation: portal-out 0.45s steps(5) forwards; }
+@keyframes portal-out { to { opacity: 0; } }

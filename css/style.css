@@ -470,13 +470,8 @@ button, a, [data-open], summary, label { cursor: url(../assets/cursor-hand.png) 
 .term .draft { margin-top: 16px !important; color: #8d877a; font: 13px var(--mono); }
 .term .term-out { min-height: 150px; }
 
-/* green phosphor terminal */
-.skills.term { --g: #4dff7a; --gd: #2a9a48; background: #0b120d; color: var(--g); text-shadow: 0 0 6px rgba(77, 255, 122, 0.35); }
-.term .dim, .term .word::before, .term .draft { color: var(--gd); }
-.term .ps { color: #b6ffc8; }
-.term .word { color: var(--g); border-color: var(--g); }
-.term .word:hover, .term .word.on { background: var(--g); color: #0b120d; border-color: var(--g); text-shadow: none; }
-.term .word.on::before, .term .word:hover::before { color: #0b120d; }
-.term .hit { color: var(--g); text-decoration-color: var(--gd); }
-.term .hit:hover, .term .hit:focus-visible { background: var(--g); color: #0b120d; text-shadow: none; }
-.term .caret { background: var(--g); }
+/* terminal accent: green where it used to be yellow */
+.skills.term { --g: #4dff7a; }
+.term .ps { color: var(--g); }
+.term .word:hover, .term .word.on { background: var(--g); color: #121212; border-color: var(--g); }
+.term .hit:hover, .term .hit:focus-visible { background: var(--g); color: #121212; }

@@ -532,3 +532,11 @@ body { font: 15px/1.7 var(--mono); }
 /* fixed preview height in scroll view, so the page height never changes on hover (stops a jump-loop near the bottom) */
 .scroll-view .folder .preview { min-height: 230px; box-sizing: border-box; }
 @media (max-width: 720px) { .scroll-view .folder .preview { min-height: 0; } }
+/* phones: the welcome paragraph runs full width under the photo + headline */
+@media (max-width: 720px) {
+  .welcome .hello { display: contents; }
+  .welcome .photo { grid-row: span 2; }
+  .welcome .hello .kicker { grid-column: 2; align-self: end; margin: 0; }
+  .welcome .hello h1 { grid-column: 2; margin: 0; }
+  .welcome .hello p:last-child { grid-column: 1 / -1; }
+}

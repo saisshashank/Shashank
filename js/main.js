@@ -122,7 +122,7 @@
   ];
 
   const words = $('#words'), out = $('#term-out'), body = $('#skills-body');
-  words.innerHTML = skills.map((s, i) => `<button class="word" data-i="${i}">${s.name}</button>`).join('');
+  words.innerHTML = skills.map((s, i) => `<button class="word" data-i="${i}"><span class="num">[${i + 1}]</span> ${s.name}</button>`).join('');
   let run = 0, active = null;
   const wait = ms => new Promise(r => setTimeout(r, still.matches ? 0 : ms));
   const line = (html, cls = '') => {
@@ -168,6 +168,10 @@
   words.addEventListener('click', pick);
   words.addEventListener('focusin', pick);
   words.addEventListener('pointerover', e => { if (e.pointerType === 'mouse') pick(e); });
+  $('#skills').addEventListener('keydown', e => {
+    const n = +e.key;
+    if (n >= 1 && n <= skills.length && !e.metaKey && !e.ctrlKey && !e.altKey) where(n - 1);
+  });
   const drawThreads = () => { if (active === null) where(0); };
 
   /* ---------- menubar: dark mode + desktop/scroll switch ---------- */

@@ -475,3 +475,13 @@ button, a, [data-open], summary, label { cursor: url(../assets/cursor-hand.png) 
 .term .ps { color: var(--g); }
 .term .word:hover, .term .word.on { background: var(--g); color: #121212; border-color: var(--g); }
 .term .hit:hover, .term .hit:focus-visible { background: var(--g); color: #121212; }
+
+/* skills listed as plain terminal lines, not boxes */
+.term .words { flex-direction: column; flex-wrap: nowrap; gap: 0; padding: 2px 0 8px 2ch; margin: 0; }
+.term .word { border: 0; padding: 0 1ch 0 0; line-height: 1.3; text-align: left; }
+.term .word::before { content: '  '; white-space: pre; }
+.term .word.on::before { content: '> '; color: #121212; }
+.term .word .num { color: #8d877a; }
+.term .word:hover .num, .term .word.on .num { color: #121212; }
+.term .word:hover, .term .word.on { border: 0; }
+.term .tl.dim { margin-bottom: 12px; }

@@ -426,3 +426,12 @@ html:not(.scroll-view) .icons li { direction: ltr; pointer-events: auto; }
 }
 a.btn { display: inline-block; text-decoration: none; margin-top: 8px; }
 a.icon { text-decoration: none; color: inherit; }
+
+/* classic pixel cursors (mouse only; fall back to the system ones) */
+html, body { cursor: url(../assets/cursor-arrow.png) 0 0, default; }
+button, a, [data-open], summary, label { cursor: url(../assets/cursor-hand.png) 9 0, pointer; }
+.bar { cursor: url(../assets/cursor-arrow.png) 0 0, default; }
+.bar .close { cursor: url(../assets/cursor-hand.png) 9 0, pointer; }
+.win.dragging .bar, .win.dragging, html.dragging * { cursor: url(../assets/cursor-grab.png) 16 16, grabbing; }
+.scroll-view .bar { cursor: url(../assets/cursor-arrow.png) 0 0, default; }
+@media (max-width: 720px) { .bar { cursor: url(../assets/cursor-arrow.png) 0 0, default; } }
